@@ -82,7 +82,7 @@ export const site = {
   formKey: 'c9258a26-2afa-4433-9f9f-2cedbb4e5c1d',
 
   // Lead pastors. Their bio is written out on the About page (src/pages/about.astro).
-  pastor: { name: 'Pastor Umesh & Pastor Sweta Koli', role: 'Founders & Lead Pastors', photo: '/pastors.jpg' },
+  pastor: { name: 'Pastors Umesh & Sweta Koli', role: 'Founders & Lead Pastors', photo: '/pastors.jpg' },
 };
 
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;

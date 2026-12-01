@@ -2,29 +2,92 @@
 import Base from '../layouts/Base.astro';
 import Watch from '../components/Watch.astro';
 import { site } from '../site.config.mjs';
+import teachings from '../data/teachings.json';
+
+// Newest first. The twelve baskets show the twelve most recent teachings; every teaching is listed below them.
+const all = teachings;
+const recent = all.slice(0, 12);
+const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const watchUrl = (id) => `https://www.youtube.com/watch?v=${id}`;
+const longDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
+const meta = (t) => [t.scripture, longDate(t.published)].filter(Boolean).join(' · ');
 ---
-<Base title="Teachings" description={`Watch the latest teachings from ${site.name} in Vancouver, BC. New messages are added after each Sunday gathering.`}>
+<Base title="Teachings" description={`Watch every teaching from ${site.fullName} in Vancouver, BC, including the Grace for Grace series. New messages are added after each Sunday.`}>
   <section class="opener">
     <div class="wrap">
-      <div class="baskets" aria-hidden="true">{Array.from({ length: 12 }, () => <i></i>)}</div>
       <span class="label">Teachings</span>
       <h1>Twelve baskets <em>left over.</em></h1>
       <p class="lede">When Jesus fed the five thousand, there was more than anyone could finish. If you missed Sunday, the message is here, as fresh as when it was served.</p>
     </div>
   </section>
-  <section class="section flush-top">
-    <div class="wrap stack-lg">
-      <Watch />
-      <div class="actions">
-        <a class="btn" href={site.social.youtube} target="_blank" rel="noopener">Subscribe on YouTube</a>
-        {site.social.instagram && <a class="arrow" href={site.social.instagram} target="_blank" rel="noopener">Follow on Instagram</a>}
+
+  {recent.length ? (
+    <section class="section flush-top" aria-label="Recent teachings">
+      <div class="wrap carousel" data-carousel>
+        <div class="basket-nav" role="tablist" aria-label="Choose a teaching">
+          {Array.from({ length: 12 }, (_, i) => recent[i]
+            ? <button type="button" role="tab" class="basket" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`teaching-${i}`} aria-label={`${recent[i].title}${recent[i].scripture ? ', ' + recent[i].scripture : ''}`} data-go={i}></button>
+            : <span class="basket empty" aria-hidden="true"></span>)}
+          <span class="basket-count" aria-live="polite" data-count>1 of {recent.length}</span>
+        </div>
+
+        <div class="stage">
+          <button type="button" class="step prev" aria-label="Newer teaching" data-step="-1" disabled>←</button>
+          <div class="slides" data-slides>
+            {recent.map((t, i) => (
+              <article class="slide" id={`teaching-${i}`} role="tabpanel" hidden={i !== 0} data-slide={i}>
+                <button type="button" class="lite" data-video={t.id} aria-label={`Play ${t.title}`}>
+                  <img src={thumb(t.id)} alt="" width="480" height="360" loading={i === 0 ? 'eager' : 'lazy'} />
+                  <span class="play" aria-hidden="true"></span>
+                </button>
+                <div class="slide-info">
+                  {t.series && <span class="label">{t.series}</span>}
+                  <h2>{t.title}</h2>
+                  <p class="soft">{meta(t)}</p>
+                  <a class="arrow" href={watchUrl(t.id)} target="_blank" rel="noopener">Watch on YouTube</a>
+                </div>
+              </article>
+            ))}
+          </div>
+          <button type="button" class="step next" aria-label="Older teaching" data-step="1" disabled={recent.length < 2}>→</button>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  ) : (
+    <section class="section flush-top"><div class="wrap"><Watch /></div></section>
+  )}
+
+  {all.length > 0 && (
+    <section class="section tint" id="all">
+      <div class="wrap stack-lg">
+        <div class="stack">
+          <span class="label">All teachings</span>
+          <h2>Every message, <em>newest first.</em></h2>
+        </div>
+        <ul class="teaching-grid">
+          {all.map((t, i) => (
+            <li>
+              <a href={watchUrl(t.id)} target="_blank" rel="noopener" data-pick={i < 12 ? i : undefined}>
+                <span class="thumb"><img src={thumb(t.id)} alt="" width="480" height="360" loading="lazy" /><span class="play" aria-hidden="true"></span></span>
+                {t.series && <span class="label">{t.series}</span>}
+                <strong>{t.title}</strong>
+                <span class="soft">{meta(t)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="actions">
+          <a class="btn" href={site.social.youtube} target="_blank" rel="noopener">Subscribe on YouTube</a>
+          {site.social.instagram && <a class="arrow" href={site.social.instagram} target="_blank" rel="noopener">Follow on Instagram</a>}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="band">
     <div class="wrap">
       <h2>Better <em>at the table.</em></h2>
-      <p class="lede">A teaching online is a meal to go. It is good, and it is better shared. Join us {site.services[0].label.replace('Sundays', 'on Sundays')}.</p>
+      <p class="lede">A teaching online is a meal to go. It is good, and it is better shared. Join us {site.services[0].label.replace('Sundays', 'on Sundays')}</p>
       <a class="btn btn-gold" href="/visit">Plan a visit</a>
     </div>
   </section>

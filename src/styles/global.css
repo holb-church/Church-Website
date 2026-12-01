@@ -383,3 +383,43 @@ h1, h2, h3 { font-weight: 500; }
 .special-mark path { fill: var(--gold); fill-opacity: .9; }
 .special-mark .dot { fill: var(--festive); stroke: none; }
 @media (max-width: 52rem) { .special .wrap { grid-template-columns: 1fr; } .special-mark { width: 4rem; } }
+
+/* ── Teachings: twelve baskets carousel and the full list ─────────── */
+.carousel { display: flex; flex-direction: column; gap: 1.6rem; }
+.basket-nav { display: flex; flex-wrap: wrap; align-items: center; gap: clamp(.4rem, 1.2vw, .9rem); }
+.basket { width: clamp(1.1rem, 2.4vw, 1.75rem); aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--gold); background: transparent; padding: 0; transition: background .2s, transform .2s; }
+button.basket { cursor: pointer; }
+button.basket:hover { background: color-mix(in srgb, var(--gold) 35%, transparent); }
+button.basket[aria-selected="true"] { background: var(--gold); transform: scale(1.15); }
+.basket.empty { border-style: dashed; opacity: .45; }
+.basket-count { margin-left: .6rem; font-size: .8rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
+.stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: clamp(.6rem, 2vw, 1.5rem); align-items: start; }
+.step { margin-top: clamp(6rem, 18vw, 13rem); width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--navy); background: var(--white); color: var(--navy); font-size: 1.2rem; cursor: pointer; transition: background .2s, color .2s, opacity .2s; }
+.step:hover:not(:disabled) { background: var(--navy); color: var(--white); }
+.step:disabled { opacity: .25; cursor: default; }
+.slides { touch-action: pan-y; }
+.slide { display: flex; flex-direction: column; gap: 1.4rem; }
+.slide[hidden] { display: none; }
+.slide.enter { animation: slidein .35s ease both; }
+@keyframes slidein { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 24px)); } }
+.lite { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: var(--navy); overflow: hidden; cursor: pointer; }
+.lite img, .teaching-grid .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lite iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lite .play, .teaching-grid .play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: clamp(3.5rem, 8vw, 5.5rem); aspect-ratio: 1; border-radius: 50%; background: rgba(1,26,64,.72); border: 1px solid var(--gold); display: grid; place-items: center; transition: transform .2s, background .2s; }
+.lite .play::before, .teaching-grid .play::before { content: ""; border-left: 1rem solid var(--gold); border-block: .62rem solid transparent; margin-left: .3rem; }
+.lite:hover .play { transform: scale(1.06); background: var(--navy); }
+.slide-info { display: flex; flex-direction: column; gap: .6rem; align-items: flex-start; }
+.slide-info h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); }
+@media (max-width: 40rem) { .stage { grid-template-columns: 1fr; } .step { display: none; } }
+
+.teaching-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 3vw, 2.5rem); }
+.teaching-grid a { display: flex; flex-direction: column; gap: .55rem; text-decoration: none; }
+.teaching-grid .thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--navy); margin-bottom: .5rem; }
+.teaching-grid .play { width: 3.2rem; opacity: .9; }
+.teaching-grid .play::before { border-left-width: .75rem; border-block-width: .48rem; }
+.teaching-grid strong { font-family: var(--display); font-weight: 500; font-size: 1.35rem; line-height: 1.25; }
+.teaching-grid a:hover strong { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 5px; }
+.teaching-grid .soft { font-size: .92rem; }
+@media (max-width: 56rem) { .teaching-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 34rem) { .teaching-grid { grid-template-columns: 1fr; } }
+.carousel { scroll-margin-top: 6.5rem; }

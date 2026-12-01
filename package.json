@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "assets": "node scripts/make-assets.mjs"
+    "assets": "node scripts/make-assets.mjs",
+    "teachings": "node scripts/fetch-teachings.mjs"
   },
   "keywords": [],
   "author": "",

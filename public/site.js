@@ -80,3 +80,72 @@ document.querySelectorAll('form[data-mailto]').forEach(function (f) {
     if (today > el.dataset.until) el.hidden = true;
   });
 })();
+
+// Teachings carousel: twelve baskets, arrows, swipe, keyboard, and a player that loads only when pressed.
+(function () {
+  var c = document.querySelector('[data-carousel]');
+  if (!c) return;
+  var slides = [].slice.call(c.querySelectorAll('[data-slide]'));
+  var baskets = [].slice.call(c.querySelectorAll('[data-go]'));
+  var prev = c.querySelector('[data-step="-1"]'), next = c.querySelector('[data-step="1"]');
+  var count = c.querySelector('[data-count]');
+  var current = 0;
+
+  function stopVideos() {
+    c.querySelectorAll('.lite iframe').forEach(function (f) {
+      var btn = f.parentNode; btn.innerHTML = btn.dataset.poster; btn.classList.remove('playing');
+    });
+  }
+  function show(i, focus) {
+    if (i < 0 || i >= slides.length || i === current) return;
+    var dir = i > current ? 1 : -1;
+    stopVideos();
+    slides[current].hidden = true;
+    slides[i].hidden = false;
+    slides[i].style.setProperty('--dir', dir);
+    slides[i].classList.remove('enter'); void slides[i].offsetWidth; slides[i].classList.add('enter');
+    baskets.forEach(function (b, n) { b.setAttribute('aria-selected', n === i ? 'true' : 'false'); b.tabIndex = n === i ? 0 : -1; });
+    current = i;
+    prev.disabled = i === 0;
+    next.disabled = i === slides.length - 1;
+    if (count) count.textContent = (i + 1) + ' of ' + slides.length;
+    if (focus) baskets[i].focus();
+  }
+  baskets.forEach(function (b, n) { b.tabIndex = n === 0 ? 0 : -1; b.addEventListener('click', function () { show(n); }); });
+  prev.addEventListener('click', function () { show(current - 1); });
+  next.addEventListener('click', function () { show(current + 1); });
+  c.querySelector('.basket-nav').addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1, true); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1, true); }
+  });
+
+  // Swipe left for older, right for newer.
+  var area = c.querySelector('[data-slides]'), x0 = null, y0 = null;
+  area.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  area.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+
+  // Load the YouTube player only when someone presses play.
+  c.querySelectorAll('.lite').forEach(function (btn) {
+    btn.dataset.poster = btn.innerHTML;
+    btn.addEventListener('click', function () {
+      if (btn.classList.contains('playing')) return;
+      btn.classList.add('playing');
+      btn.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + btn.dataset.video + '?autoplay=1&rel=0" title="' + btn.getAttribute('aria-label').replace(/^Play /, '') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+    });
+  });
+
+  // Cards in the full list: recent ones open in the player above instead of leaving the site.
+  document.querySelectorAll('[data-pick]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      show(Number(a.dataset.pick));
+      c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
