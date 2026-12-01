@@ -4,9 +4,9 @@ import Watch from '../components/Watch.astro';
 import { site } from '../site.config.mjs';
 import teachings from '../data/teachings.json';
 
-// Newest first. The twelve baskets show the twelve most recent teachings; every teaching is listed below them.
+// Newest first. Every teaching is in the player; the twelve baskets are a marker that steps
+// one basket along with each teaching and starts again after the twelfth, however many there are.
 const all = teachings;
-const recent = all.slice(0, 12);
 const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const watchUrl = (id) => `https://www.youtube.com/watch?v=${id}`;
 const longDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { timeZone: 'UTC', month: 'long', day: 'numeric', year: 'numeric' });
@@ -21,21 +21,20 @@ const meta = (t) => [t.scripture, longDate(t.published)].filter(Boolean).join(' 
     </div>
   </section>
 
-  {recent.length ? (
-    <section class="section flush-top" aria-label="Recent teachings">
+  {all.length ? (
+    <section class="section flush-top" aria-label="Teachings player">
       <div class="wrap carousel" data-carousel>
-        <div class="basket-nav" role="tablist" aria-label="Choose a teaching">
-          {Array.from({ length: 12 }, (_, i) => recent[i]
-            ? <button type="button" role="tab" class="basket" aria-selected={i === 0 ? 'true' : 'false'} aria-controls={`teaching-${i}`} aria-label={`${recent[i].title}${recent[i].scripture ? ', ' + recent[i].scripture : ''}`} data-go={i}></button>
-            : <span class="basket empty" aria-hidden="true"></span>)}
-          <span class="basket-count" aria-live="polite" data-count>1 of {recent.length}</span>
+        <div class="basket-nav" aria-label="Move between teachings">
+          {Array.from({ length: 12 }, (_, i) => (
+            <button type="button" class="basket" aria-current={i === 0 ? 'true' : undefined} aria-label={`Basket ${i + 1}`} data-basket={i}></button>
+          ))}
         </div>
 
         <div class="stage">
-          <button type="button" class="step prev" aria-label="Newer teaching" data-step="-1" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><polyline points="15 5 8 12 15 19" /></svg></button>
-          <div class="slides" data-slides>
-            {recent.map((t, i) => (
-              <article class="slide" id={`teaching-${i}`} role="tabpanel" hidden={i !== 0} data-slide={i}>
+          <button type="button" class="step prev" aria-label="Previous teaching" data-step="-1" disabled={all.length < 2}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><polyline points="15 5 8 12 15 19" /></svg></button>
+          <div class="slides" data-slides aria-live="polite">
+            {all.map((t, i) => (
+              <article class="slide" hidden={i !== 0} data-slide={i}>
                 <button type="button" class="lite" data-video={t.id} aria-label={`Play ${t.title}`}>
                   <img src={thumb(t.id)} alt="" width="480" height="360" loading={i === 0 ? 'eager' : 'lazy'} />
                   <span class="play" aria-hidden="true"></span>
@@ -49,7 +48,7 @@ const meta = (t) => [t.scripture, longDate(t.published)].filter(Boolean).join(' 
               </article>
             ))}
           </div>
-          <button type="button" class="step next" aria-label="Older teaching" data-step="1" disabled={recent.length < 2}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><polyline points="9 5 16 12 9 19" /></svg></button>
+          <button type="button" class="step next" aria-label="Next teaching" data-step="1" disabled={all.length < 2}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><polyline points="9 5 16 12 9 19" /></svg></button>
         </div>
       </div>
     </section>
@@ -64,10 +63,15 @@ const meta = (t) => [t.scripture, longDate(t.published)].filter(Boolean).join(' 
           <span class="label">All teachings</span>
           <h2>Every message, <em>newest first.</em></h2>
         </div>
+        <div class="teaching-search">
+          <label for="t-search">Search teachings</label>
+          <input id="t-search" type="search" placeholder="Try a title, a book of the Bible or a series" autocomplete="off" data-search />
+          <p class="soft" aria-live="polite" data-search-status></p>
+        </div>
         <ul class="teaching-grid">
           {all.map((t, i) => (
-            <li>
-              <a href={watchUrl(t.id)} target="_blank" rel="noopener" data-pick={i < 12 ? i : undefined}>
+            <li data-text={[t.title, t.scripture, t.series, t.rawTitle].join(' ').toLowerCase()}>
+              <a href={watchUrl(t.id)} target="_blank" rel="noopener" data-pick={i}>
                 <span class="thumb"><img src={thumb(t.id)} alt="" width="480" height="360" loading="lazy" /><span class="play" aria-hidden="true"></span></span>
                 {t.series && <span class="label">{t.series}</span>}
                 <strong>{t.title}</strong>

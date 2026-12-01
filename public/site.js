@@ -81,51 +81,51 @@ document.querySelectorAll('form[data-mailto]').forEach(function (f) {
   });
 })();
 
-// Teachings carousel: twelve baskets, arrows, swipe, keyboard, and a player that loads only when pressed.
+// Teachings carousel. Every teaching is in the player and the arrows loop round.
+// The twelve baskets are a marker: each step moves the gold basket one place along,
+// starting again after the twelfth, so it keeps moving however many teachings there are.
 (function () {
   var c = document.querySelector('[data-carousel]');
   if (!c) return;
   var slides = [].slice.call(c.querySelectorAll('[data-slide]'));
-  var baskets = [].slice.call(c.querySelectorAll('[data-go]'));
-  var prev = c.querySelector('[data-step="-1"]'), next = c.querySelector('[data-step="1"]');
-  var count = c.querySelector('[data-count]');
-  var current = 0;
+  var baskets = [].slice.call(c.querySelectorAll('[data-basket]'));
+  var n = slides.length, pos = 0;
+  var mod = function (a, m) { return ((a % m) + m) % m; };
 
   function stopVideos() {
-    c.querySelectorAll('.lite iframe').forEach(function (f) {
-      var btn = f.parentNode; btn.innerHTML = btn.dataset.poster; btn.classList.remove('playing');
-    });
+    c.querySelectorAll('.lite.playing').forEach(function (btn) { btn.innerHTML = btn.dataset.poster; btn.classList.remove('playing'); });
   }
-  function show(i, focus) {
-    if (i < 0 || i >= slides.length || i === current) return;
-    var dir = i > current ? 1 : -1;
+  function go(newPos) {
+    if (n < 2 || newPos === pos) return;
+    var dir = newPos > pos ? 1 : -1, from = mod(pos, n), to = mod(newPos, n);
+    pos = newPos;
     stopVideos();
-    slides[current].hidden = true;
-    slides[i].hidden = false;
-    slides[i].style.setProperty('--dir', dir);
-    slides[i].classList.remove('enter'); void slides[i].offsetWidth; slides[i].classList.add('enter');
-    baskets.forEach(function (b, n) { b.setAttribute('aria-selected', n === i ? 'true' : 'false'); b.tabIndex = n === i ? 0 : -1; });
-    current = i;
-    prev.disabled = i === 0;
-    next.disabled = i === slides.length - 1;
-    if (count) count.textContent = (i + 1) + ' of ' + slides.length;
-    if (focus) baskets[i].focus();
+    slides[from].hidden = true;
+    slides[to].hidden = false;
+    slides[to].style.setProperty('--dir', dir);
+    slides[to].classList.remove('enter'); void slides[to].offsetWidth; slides[to].classList.add('enter');
+    var b = mod(pos, 12);
+    baskets.forEach(function (el, k) { if (k === b) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
   }
-  baskets.forEach(function (b, n) { b.tabIndex = n === 0 ? 0 : -1; b.addEventListener('click', function () { show(n); }); });
-  prev.addEventListener('click', function () { show(current - 1); });
-  next.addEventListener('click', function () { show(current + 1); });
-  c.querySelector('.basket-nav').addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { e.preventDefault(); show(current + 1, true); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); show(current - 1, true); }
+  // Show a particular teaching, stepping the basket marker forward or back to it.
+  function goToTeaching(t) { var cur = mod(pos, n); go(pos + (t - cur)); }
+
+  c.querySelector('[data-step="-1"]').addEventListener('click', function () { go(pos - 1); });
+  c.querySelector('[data-step="1"]').addEventListener('click', function () { go(pos + 1); });
+  baskets.forEach(function (el, k) { el.addEventListener('click', function () { go(pos + (k - mod(pos, 12))); }); });
+  c.addEventListener('keydown', function (e) {
+    if (e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(pos + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(pos - 1); }
   });
 
-  // Swipe left for older, right for newer.
+  // Swipe left for the next teaching, right for the previous one.
   var area = c.querySelector('[data-slides]'), x0 = null, y0 = null;
   area.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   area.addEventListener('touchend', function (e) {
     if (x0 === null) return;
     var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(current + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(pos + (dx < 0 ? 1 : -1));
     x0 = null;
   });
 
@@ -139,13 +139,29 @@ document.querySelectorAll('form[data-mailto]').forEach(function (f) {
     });
   });
 
-  // Cards in the full list: recent ones open in the player above instead of leaving the site.
+  // Cards in the full list open in the player above instead of leaving the site.
   document.querySelectorAll('[data-pick]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      show(Number(a.dataset.pick));
+      goToTeaching(Number(a.dataset.pick));
       c.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
+  });
+})();
+
+// Search the list of teachings by title, Bible book or series.
+(function () {
+  var box = document.querySelector('[data-search]');
+  if (!box) return;
+  var items = [].slice.call(document.querySelectorAll('.teaching-grid li'));
+  var status = document.querySelector('[data-search-status]');
+  box.addEventListener('input', function () {
+    var words = box.value.toLowerCase().trim().split(/\s+/).filter(Boolean), shown = 0;
+    items.forEach(function (li) {
+      var hit = words.every(function (w) { return li.dataset.text.indexOf(w) !== -1; });
+      li.hidden = !hit; if (hit) shown++;
+    });
+    status.textContent = !words.length ? '' : shown ? shown + (shown === 1 ? ' teaching found' : ' teachings found') : 'No teachings match "' + box.value.trim() + '". Try another word.';
   });
 })();

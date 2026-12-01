@@ -425,3 +425,12 @@ button.basket[aria-selected="true"] { background: var(--gold); transform: scale(
 .carousel { scroll-margin-top: 6.5rem; }
 .step { display: grid; place-items: center; padding: 0; }
 .step svg polyline { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Baskets as a stepping marker: all twelve active, the gold one moves */
+button.basket[aria-current="true"] { background: var(--gold); transform: scale(1.15); }
+/* Search the list of teachings */
+.teaching-search { display: flex; flex-direction: column; gap: .4rem; max-width: 34rem; width: 100%; }
+.teaching-search label { font-size: .7rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-soft); }
+.teaching-search input { font: inherit; font-size: 1.1rem; color: var(--navy); background: var(--white); border: 1px solid var(--navy); border-radius: 0; padding: .85rem 1rem; width: 100%; }
+.teaching-search input:focus { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
+.teaching-grid li[hidden] { display: none; }
