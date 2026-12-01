@@ -32,7 +32,7 @@ const meta = (t) => [t.scripture, longDate(t.published)].filter(Boolean).join(' 
         </div>
 
         <div class="stage">
-          <button type="button" class="step prev" aria-label="Newer teaching" data-step="-1" disabled>←</button>
+          <button type="button" class="step prev" aria-label="Newer teaching" data-step="-1" disabled><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><polyline points="15 5 8 12 15 19" /></svg></button>
           <div class="slides" data-slides>
             {recent.map((t, i) => (
               <article class="slide" id={`teaching-${i}`} role="tabpanel" hidden={i !== 0} data-slide={i}>
@@ -49,7 +49,7 @@ const meta = (t) => [t.scripture, longDate(t.published)].filter(Boolean).join(' 
               </article>
             ))}
           </div>
-          <button type="button" class="step next" aria-label="Older teaching" data-step="1" disabled={recent.length < 2}>→</button>
+          <button type="button" class="step next" aria-label="Older teaching" data-step="1" disabled={recent.length < 2}><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><polyline points="9 5 16 12 9 19" /></svg></button>
         </div>
       </div>
     </section>

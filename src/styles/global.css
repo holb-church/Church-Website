@@ -423,3 +423,5 @@ button.basket[aria-selected="true"] { background: var(--gold); transform: scale(
 @media (max-width: 56rem) { .teaching-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 34rem) { .teaching-grid { grid-template-columns: 1fr; } }
 .carousel { scroll-margin-top: 6.5rem; }
+.step { display: grid; place-items: center; padding: 0; }
+.step svg polyline { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
