@@ -15,16 +15,34 @@ const teams = [
   'Not sure yet, help me find my fit',
 ];
 ---
-<Base title="Get Involved" description={`Pray, share a meal, or serve with ${site.fullName} in Vancouver: Last Friday Prayer, house groups and volunteer teams.`}>
+<Base title="Get Involved" description={`Pray, share a meal, or serve with ${site.fullName} in Vancouver: Family Sunday, Friday Night Prayers, house groups and volunteer teams.`}>
   <section class="opener">
     <div class="wrap">
       <span class="label">Get involved</span>
       <h1>More than <em>a Sunday.</em></h1>
       <p class="lede">A house is a home all week long. Pray with us, share a meal in someone's living room, or lend a hand. There is a place for you.</p>
       <div class="actions">
-        <a class="arrow" href="#prayer">Last Friday Prayer</a>
+        <a class="arrow" href="#family-sunday">Family Sunday</a>
+        <a class="arrow" href="#prayer">Friday Night Prayers</a>
         <a class="arrow" href="#house-groups">House groups</a>
         <a class="arrow" href="#volunteer">Volunteer</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section flush-top" id="family-sunday">
+    <div class="wrap offset">
+      <div class="head">
+        <span class="label">{g.familySunday.when}</span>
+        <h2>{g.familySunday.name}: <em>all ages, together.</em></h2>
+      </div>
+      <div class="body">
+        <p class="lede">On the first Sunday of every month, the whole church family worships together. It is a great Sunday to bring your family, and friends who have never been to church before.</p>
+        <dl class="facts">
+          <div><dt>When</dt><dd>{g.familySunday.when}</dd></div>
+          <div><dt>Time</dt><dd>{g.familySunday.time}</dd></div>
+          <div><dt>Where</dt><dd>{site.address.street}, {site.address.city}</dd></div>
+        </dl>
       </div>
     </div>
   </section>
@@ -37,7 +55,7 @@ const teams = [
       </div>
       <div class="body">
         <p class="lede">Once a month we set aside an evening to worship and pray together, for one another, for our families and for Vancouver.</p>
-        <p class="soft">We call it a vigil, but it finishes early enough to be home for dinner. Come for all of it or drop in when you can.</p>
+        <p class="soft">It runs from 6 p.m. to 7:30 p.m., so you can come straight from work and still be home for dinner. Come for all of it or drop in when you can.</p>
         <dl class="facts">
           <div><dt>When</dt><dd>{g.prayer.when}</dd></div>
           <div><dt>Time</dt><dd>{g.prayer.time}</dd></div>

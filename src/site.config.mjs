@@ -52,7 +52,8 @@ export const site = {
 
   // Other regular gatherings, shown on the Get Involved page.
   gatherings: {
-    prayer: { name: 'Last Friday Prayer', when: 'Last Friday of every month', time: '6 to 7:30 p.m.' },
+    familySunday: { name: 'Family Sunday', when: 'First Sunday of every month', time: '10 a.m.' },
+    prayer: { name: 'Friday Night Prayers', when: 'Last Friday of every month', time: '6 p.m. to 7:30 p.m.' },
     houseGroups: { name: 'House Groups', when: 'Every other week', time: '' },
   },
 
@@ -81,7 +82,7 @@ export const site = {
   formKey: 'c9258a26-2afa-4433-9f9f-2cedbb4e5c1d',
 
   // Lead pastors. Their bio is written out on the About page (src/pages/about.astro).
-  pastor: { name: 'Pastors Umesh & Sweta Koli', role: 'Founders & Lead Pastors', photo: '/pastors.jpg' },
+  pastor: { name: 'Pastor Umesh & Pastor Sweta Koli', role: 'Founders & Lead Pastors', photo: '/pastors.jpg' },
 };
 
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;

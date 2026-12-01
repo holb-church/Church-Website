@@ -29,7 +29,10 @@
     if (days === 0 && Number(parts.hour) >= endHour) days = 7;
     var d = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day) + days));
     var date = d.toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
-    var away = days === 0 ? 'That’s today.' : days === 1 ? 'That’s tomorrow.' : 'That’s ' + days + ' days from now.';
+    var away = days === 0 ? 'See you today.' : days === 1 ? 'See you tomorrow.' : 'See you in ' + days + ' days.';
+    // The first Sunday of each month is Family Sunday.
+    var label = el.querySelector('[data-next-label]');
+    if (label && d.getUTCDate() <= 7) label.textContent = 'Next Sunday · Family Sunday';
     el.querySelector('strong').textContent = date + ', ' + el.dataset.time;
     el.querySelector('[data-away]').textContent = away;
   } catch (e) {}

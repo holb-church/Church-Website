@@ -363,3 +363,23 @@ h1, h2, h3 { font-weight: 500; }
 .routes li p { color: var(--ink-soft); font-size: .98rem; }
 @media (max-width: 64rem) { .routes ul { grid-template-columns: 1fr 1fr; } .routes li:nth-child(3) { border-top-color: var(--line); } }
 @media (max-width: 40rem) { .routes ul { grid-template-columns: 1fr; } .routes li:nth-child(2) { border-top-color: var(--line); } }
+
+/* ── Church review, November 30 ─────────────────────────────── */
+/* Next Sunday: countdown on its own line, address below */
+.next .next-away { font-family: var(--display); font-style: italic; font-size: 1.15rem; color: var(--gold); }
+.next .next-place { font-size: .92rem; color: rgba(255,253,249,.8); }
+
+/* Vision pathway: links line up along the bottom */
+.path > div .arrow { margin-top: auto; }
+
+/* Christmas band: a warm, festive note that still sits with the page */
+:root { --festive: #9b2335; }
+.special { background: linear-gradient(180deg, #fbf3ee 0%, var(--paper) 100%); border-top: 1px solid var(--line); }
+.special .wrap { grid-template-columns: auto minmax(0, 1fr) auto; }
+.special .label { color: var(--festive); }
+.special h2 { color: var(--navy); }
+.special-mark { width: clamp(4.5rem, 9vw, 7rem); height: auto; }
+.special-mark circle { fill: none; stroke: var(--gold); stroke-width: 1.5; }
+.special-mark path { fill: var(--gold); fill-opacity: .9; }
+.special-mark .dot { fill: var(--festive); stroke: none; }
+@media (max-width: 52rem) { .special .wrap { grid-template-columns: 1fr; } .special-mark { width: 4rem; } }

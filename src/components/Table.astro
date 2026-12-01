@@ -10,8 +10,8 @@ const r = (n) => n.toFixed(1);
   <circle class="top set" style="--i:0" r="182" />
   <circle class="top-in set" style="--i:1" r="168" />
   <g class="loaf set" style="--i:2">
-    <circle r="50" />
-    <path d="M-26 -22 Q0 -34 26 -22 M-34 0 Q0 -13 34 0 M-26 22 Q0 10 26 22" />
+    <rect x="-66" y="-34" width="132" height="68" rx="34" />
+    <path d="M-38 -16 L-22 16 M-10 -20 L6 20 M18 -16 L34 16" />
   </g>
   {seats.map((s) => (
     <g class="set" style={`--i:${s.i + 3}`}>
