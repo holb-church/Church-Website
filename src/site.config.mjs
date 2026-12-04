@@ -20,8 +20,8 @@ export const site = {
     postalCode: 'V5X 3T6',
     country: 'CA',
   },
-  // Leave empty until the church has its own phone line; every phone link on the site hides itself.
-  phone: '',
+  // Shown in the footer, contact page and directions. Leave empty to hide every phone link.
+  phone: '604-404-8556',
   // Forwards to the church Gmail (Namecheap → holb.ca → Redirect Email). Replies go out as this address via Gmail "Send mail as".
   email: 'info@holb.ca',
 

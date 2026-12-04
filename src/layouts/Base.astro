@@ -29,7 +29,7 @@ const schema = {
   url: site.url,
   logo: new URL('/icon-512.png', Astro.site).href,
   image: ogImage,
-  ...(site.phone ? { telephone: site.phone } : {}),
+  ...(site.phone ? { telephone: '+1-' + site.phone } : {}),
   email: site.email,
   founder: [{ '@type': 'Person', name: 'Umesh Koli' }, { '@type': 'Person', name: 'Sweta Koli' }],
   address: {
