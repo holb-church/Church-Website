@@ -22,7 +22,8 @@ export const site = {
   },
   // Leave empty until the church has its own phone line; every phone link on the site hides itself.
   phone: '',
-  email: 'info.holb@gmail.com',
+  // Forwards to the church Gmail (Namecheap → holb.ca → Redirect Email). Replies go out as this address via Gmail "Send mail as".
+  email: 'info@holb.ca',
 
   // The Sunday service. `end` is when the service finishes; fellowship continues after it.
   services: [
