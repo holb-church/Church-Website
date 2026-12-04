@@ -18,6 +18,7 @@ import { site, fullAddress, mapsLink, telLink } from '../site.config.mjs';
         <div><dt>When</dt><dd>{site.services[0].label}</dd></div>
         {site.phone && <div><dt>Call</dt><dd><a href={telLink}>{site.phone}</a></dd></div>}
         <div><dt>Write</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        {site.reviewUrl && <div><dt>Review</dt><dd><a href={site.reviewUrl} target="_blank" rel="noopener">Share your experience on Google</a></dd></div>}
       </dl>
       <Form subject="Message from the website" button="Send message" id="contact">
         <div class="row">

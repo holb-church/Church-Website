@@ -70,6 +70,10 @@ export const site = {
     x: '',
   },
 
+  // "Review us on Google" link, from Google Business Profile → Read reviews → Get more reviews.
+  // Shown in the footer and on the contact page; leave empty to hide.
+  reviewUrl: 'https://g.page/r/CWV_gjiN5Yo9EBM/review',
+
   // YouTube channel ID (starts with "UC"). Find it at youtube.com/account_advanced.
   // When set, the newest sermons appear on the site automatically.
   youtubeChannelId: 'UCyS4xk_5Ct_7Yk0HR08wu0Q',

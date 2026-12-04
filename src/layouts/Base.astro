@@ -160,6 +160,7 @@ const events = site.specialServices.filter((e) => e.date >= today).map((e) => ({
             <li><a href={mapsLink} target="_blank" rel="noopener"><address>{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postalCode}</address></a></li>
             {site.phone && <li><a href={telLink}>{site.phone}</a></li>}
             <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            {site.reviewUrl && <li><a href={site.reviewUrl} target="_blank" rel="noopener">Review us on Google</a></li>}
             <li class="footer-socials"><Socials /></li>
           </ul>
         </div>
