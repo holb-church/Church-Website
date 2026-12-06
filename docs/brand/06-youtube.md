@@ -16,37 +16,20 @@ Rules:
 - Under YouTube's 100-character limit, with the sermon title in the first 60 characters.
 - The website reads the scripture from the brackets and the series from the second part, so keep the pipes and brackets exactly.
 
-## Thumbnails: the series layout
+## Thumbnails: four layouts (Edition 02)
 
-See the *YouTubeThumbnail* card, which rebuilds the Language of Righteousness thumbnail.
+The old "sermon stage" look (radial blue glow, halo, light specks) is retired. Thumbnails now use one of four layouts. Each series picks one layout and keeps it every week, so the series reads as a set. Source files are in `templates/` (see `templates/README.md`); finished examples are `templates/yt-a.jpg` to `yt-d.jpg`.
 
-**Canvas:** 1280 x 720, JPG or PNG under 2 MB.
+| Layout | Use it for | Build |
+| --- | --- | --- |
+| **A · The table** | Most Sunday messages | `paper` ground. Navy disc (640 px) on the right ringed by the twelve-seat table in `gold`, one seat filled. Pastor Umesh cut out, standing in the disc. Italic gold word (`gold-ink`, Playfair 400 italic, 170 px) above the rest of the title (Playfair 600, 82 px, `navy`). |
+| **B · Night** | Short, strong titles (one big word) | `navy` ground with a faint table ring (`#1C3A6E`). Small roman word (64 px) over one huge italic gold word (184 px). Speaker cut-out on the right. |
+| **C · Series key art** | Week one and the final week, playlist cover | `paper`, type only. The series name set huge in Playfair 500 with the joining word in an italic gold disc (e.g. *Grace* **for** *Grace*), the series verse in small italic. |
+| **D · Story** | Testimonies, baptisms, special Sundays | A navy duotone photo, faded to solid `navy` on the left, title in `paper` with the first words in italic. |
 
-| Layer | Spec |
-| --- | --- |
-| **Background: the sermon stage** | Radial gradient, ellipse 75% x 95% centred at 74% / 46%: `stage-blue` 0%, `stage-indigo` 36%, `stage-deep` 70%, `stage-edge` 100%. |
-| **Halo** | A 620 px circle of `glow-gold` behind the preacher's head (radial, clear by 70%). |
-| **Light specks** | Three to six tiny gold dots (3–6 px, #FFD98A with a soft glow) scattered around the halo. Never more. |
-| **Preacher** | Pastor Umesh cut out, head to waist, on the right, touching the bottom edge, about 690 px tall. Soft gold drop-shadow (`glow-gold` at 0.5) and a dark shadow under. **Flip him to face the title** if the photo faces away. Use a sharp still photo, not a video frame; the raised or open hand must be clean. |
-| **Bottom fade** | 160 px from `stage-edge` at 0 to 0.55, along the bottom. |
-| **Series label** | Left 76 px, `label` style at 20 px, `gold`: GRACE FOR GRACE SERIES. 18 px above the title. |
-| **Title, first line** | `thumbnail-title`: Playfair Display 500, 84 px, `white`, soft dark text shadow. Small words in italic: *The* Sin, Language *of*. |
-| **Title, gold word** | Playfair Display 500, 96 px, filled with the title gold gradient (`title-gold-light` 0%, `title-gold-mid` 40%, `gold` 65%, `title-gold-deep` 100%). Long words set smaller so they clear his hand. |
-| **Rule** | 96 x 2 px `gold`, 18 px under the title. |
-| **Scripture line** | `label` style 22 px, `white` at 88%: ROMANS 5 · ROMANS 10. |
-| **Logo** | `holb-monogram-gold.svg`, 62 px tall, bottom-left at 76 / 44 px. |
+**Every layout:** 1280 x 720 · series and part as a `label` top left (`GRACE FOR GRACE · PART 4`) · title five words at most, exactly **one italic word** · `holb-monogram-navy.svg` (on paper) or `holb-monogram-flat-gold.svg` (on navy), 118 px wide, bottom left, then a 2 px rule and the scripture as a `label` · keep the bottom-right 160 x 90 clear for YouTube's time badge · check it at 168 x 94 px.
 
-**Keep clear:** the bottom-right 240 x 100 px (YouTube's duration badge).
-
-**Logo note:** earlier thumbnails used an older raster copy of the logo with the name line, at 62 px tall. At that size the name line is about 3 px high and can't be read, and the raster has stray specks and a redder gold. Use the vector monogram from Assets → Logos from now on.
-
-**Rules**
-
-- Each new thumbnail starts from the latest one adjusted by hand, so positions stay consistent across the series.
-- Same layout for every message in a series; only the photo, title and scripture change.
-- No arrows, red circles, emoji or YouTube clichés.
-- Check it at phone size (about 168 x 94 px): the title must still read.
-- A new series keeps this layout and may change the label, one accent colour and the background image; see *Sermon series*.
+**Never:** arrows, red circles, emoji, glows, lens flares, stretched or tilted logos, or the old raster logo.
 
 ## Descriptions
 
@@ -78,7 +61,9 @@ Leave out *About* and *Connect* sections until the channel can add links.
 | Asset | Size | Content |
 | --- | --- | --- |
 | Profile picture | 800 x 800 | `holb-icon-square.svg` exported to PNG |
-| Banner | 2560 x 1440 | `navy` ground; primary lockup and *There's a seat at the table for you.* centred inside the middle 1546 x 423 safe area; *Sundays at 10 a.m.* in `label`. |
+| Banner | 2560 x 1440 | `navy` ground with faint table rings at both edges; the gold lockup, a gold hairline and *An open table.* with SUNDAYS 10 A.M. · VANCOUVER, all inside the middle 1546 x 423 safe area. See `templates/yt-banner.jpg`. |
+| End screen | Last 20 s | `navy`; *Keep listening.* with the italic word in `gold`; slots for the next message and the playlist. See `templates/yt-end.jpg`. |
+| Lower third | 5 s, 10 s in | A `paper` card with a 8 px `gold` edge, bottom left: name in Playfair 38 px, series and scripture in a `gold-ink` label. See `templates/lower.jpg`. |
 | Watermark | 300 x 300 PNG under 1 MB | `holb-youtube-watermark.png` |
 
 ## Playlists

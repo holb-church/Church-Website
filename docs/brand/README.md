@@ -1,10 +1,24 @@
-# House of Living Bread brand guidelines
+# House of Living Bread brand guidelines · Edition 02
 
-The living version with live mockups is the Brand Guidelines artifact: https://claude.ai/artifact/MhfsBF9KGeR8Yzn11aa5qU. This folder keeps a copy beside the code so the website and future assets follow the same rules.
+**Edition 02 (December 2026) is the current brand book:** https://claude.ai/artifact/F36N9bW3pmfvtjJAQdQvYq (28 pages; a PDF copy is in the project files as `brand/HOLB-Brand-Guidelines-Edition-02.pdf`). It keeps the logo, colours and fonts of the website and replaces the old sermon-stage thumbnail and Instagram look with the system below. Where this folder and the book disagree, the book wins.
 
-- Sections: `01-logo.md` to `17-production.md`
+- Sections: `01-logo.md` to `17-production.md` (06 *YouTube*, 08 *Social* and 12 *Sermon series* are rewritten for Edition 02)
 - Logo files: `logos/` (SVG, plus the YouTube watermark PNG)
+- Templates: `templates/` (finished examples as JPG, and the HTML source to make new ones)
 - Colour and type tokens: `tokens.json` (the website's `src/styles/global.css` uses the same values)
+
+## Edition 02 in one page
+
+- **The idea: an open table.** The O of the logo is a table seen from above with twelve seats, one for each basket left over when Jesus fed the crowd, and one is always set for the guest. Every piece says *there is a seat for you*.
+- **Voice:** warm not sentimental, plain not churchy, inviting not pushy, scripture first. *Come hungry. There’s a seat for you. Coffee is on from 9:30.*
+- **Logo suite:** lockup (default), monogram (small spaces), the new **seal** (merch and stickers only: monogram inside a ring with HOUSE OF LIVING BREAD · VANCOUVER · JOHN 6:51), app icon.
+- **Colour proportion:** navy 50, parchment 30, white 10, gold 10. Gold is the salt, not the meal. Gold on parchment is never text; use `gold-ink` (24 px and up).
+- **The italic word:** every headline has exactly one word in Playfair italic, in `gold` on navy or `gold-ink` on light. It is the word you would say slower out loud.
+- **Four graphic tools, used sparingly:** the table (twelve-seat ring, one seat filled in gold), the circle (photos and the speaker sit in a disc, the O of the logo), the italic word, and a soft paper grain with navy duotone photos.
+- **Photography:** candid, warm light, room for type, our own people first. Shoot Pastor Umesh against a plain wall in the same light each season for cut-outs.
+- **YouTube:** four thumbnail layouts (A table, B night, C series key art, D story). One layout per series. See `06-youtube.md`.
+- **Instagram:** 4:5 posts alternating parchment and navy; Monday recap carousel; stories with 250 px top and 340 px bottom clear. See `08-social.md`.
+- **Merch:** navy tee with the flat gold lockup, oatmeal hoodie with the navy seal, natural tote (*Our daily bread.*), matte navy mug and navy cap with the gold monogram. One mark per item; always get a physical proof.
 
 House of Living Bread is a church family in Vancouver, BC. This book is the single reference for everything the church makes: YouTube thumbnails, video, social posts, the website, ads, printed matter, Sunday screens, signage and merch. Read this page first, then the section for the thing you are making. Every rule names a token, a type style or a logo file in this system, so a person or an agent can follow it exactly.
 
@@ -23,14 +37,14 @@ Vision: *Revealing Jesus, transforming lives, restoring hearts.*
 ## The five rules that matter most
 
 1. **Use the logo files, never a copy.** Pick a file from Assets → Logos. Never retype HOUSE OF LIVING BREAD, redraw, trace a screenshot or recolour by hand. See *Logo*.
-2. **Gold gradients only on dark grounds.** The logo's metallic gold appears only in the logo artwork on `navy`, `navy-2`, the sermon stage or a dark photo. The one other gradient is the **title gold** (`title-gold-light` → `gold` → `title-gold-deep`) for the gold word of a sermon or series title. On white or `paper` use `holb-lockup-antique-gold.svg` or `holb-lockup-navy.svg` and flat `gold-ink`.
+2. **Metallic gold lives only in the logo files.** Titles, rules and labels use flat `gold` on navy or `gold-ink` on light. No other gradients.
 3. **Navy, white, a touch of gold.** Roughly 60% `navy`, 30% `white`/`paper`, 10% gold. Gold is the highlight: a rule, an italic word, a label, the logo. It is never a large background.
 4. **Two typefaces only.** Playfair Display for headlines and scripture, Montserrat for everything else. Italic Playfair in gold is the brand's signature emphasis.
 5. **Square and spacious.** Corners are square (`radius-none`), margins are generous (`safe-margin`, `space-5`, `space-6`), and every piece has one message and one action.
 
 ## Visual foundations
 
-- **Two grounds.** The brand's everyday ground is `navy` (#011A40), the logo's own. Sermon thumbnails and their Instagram posts use the established **sermon stage**: a radial from `stage-blue` through `stage-indigo` and `stage-deep` to `stage-edge`, with a `glow-gold` halo behind the preacher. Use the stage for sermon content and navy for everything else.
+- **Two grounds.** `navy` (#011A40), the logo's own, and `paper` (parchment). Alternate them. The Edition 01 sermon stage (radial blue glow and halo) is retired.
 - **Colour.** `navy` is the ground of the brand; `white` (warm white, not pure white) and `paper` are the light grounds; `gold` is gold on navy; `gold-ink` is gold on light; `ink-soft` is secondary text; `line` is hairlines. Full pairs and contrast ratios are in *Colour*.
 - **Type.** Headlines `display-xl`, `display-l`, `display-m` in Playfair Display 400 with tight tracking (-0.02em). Running text `body` and `lede` in Montserrat. Eyebrows, dates and scripture citations in `label`: Montserrat 600, uppercase, tracked 0.3em. Thumbnails only: `thumbnail-title` (Playfair 700).
 - **Layout.** Left-aligned text, a strong left edge, lots of air. Full-bleed photographs and full-width navy bands alternate with white sections. Centre only ceremonial pieces: title slides, covers, signage, the end card.

@@ -39,4 +39,4 @@ Name series in two to four words, sentence case or title case consistently (*Gra
 
 ## Sermon thumbnails and posts
 
-Weekly thumbnails, Instagram posts and stories for a series use the **sermon stage** layout in *YouTube* and *Social*: the series changes the label, the titles and, if it has one, a touch of its accent colour; the layout stays.
+Weekly thumbnails, Instagram posts and stories for a series use **one of the four thumbnail layouts** in *YouTube* (A to D) and the matching posts in *Social*. Pick the layout when the series starts and keep it for every week; week one and the final week can use layout C, the type-only key art.

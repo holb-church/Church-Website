@@ -15,36 +15,21 @@ Instagram and Facebook are where the church family keeps in touch and where neig
 
 Sizes change: check the platform's help page before a big campaign.
 
-## The sermon post and story (established look)
+## Feed posts (Edition 02)
 
-Every Sunday message gets a feed post and a story in the same style as its thumbnail, with the same photo. See the *InstagramPost* and *InstagramStory* cards.
+The old sermon-stage post (radial glow, halo, play icon and pill) is retired. Every feed post is 1080 x 1350 and alternates between `paper` and `navy` grounds so the grid checkers. Finished examples are in `templates/` (`ig-*.jpg`, `car-*.jpg`, `story.jpg`).
 
-- **Post 1080 x 1350:** the sermon stage background and halo; at the top, centred, the monogram (56 px tall), the series label in `gold`, the title (92 px white line, 116 px title-gold word) and PASTOR UMESH · ROMANS 5 & 10 in `label`; Pastor Umesh in the halo below; a bottom fade to `stage-edge`; at the foot a gold play-circle icon with **FULL SERMON NOW ON YOUTUBE** (Montserrat 700, 34 px, `white`) and a gold **LINK IN BIO →** pill (Montserrat 700, 24 px, `stage-deep` text).
-- **Story 1080 x 1920:** the same pieces, stacked taller, inside the safe zones.
-- Use a plain play-circle icon, never YouTube's logo.
-- The Link in bio pill is the one rounded button in the brand; everywhere else buttons are square.
-- **Caption:** a question hook (one emoji at most), one sentence naming the title, *part of our Grace for Grace series*, Pastor Umesh and the scriptures, then *The full sermon is now on YouTube. Link in bio.*, then four hashtags: #GraceForGrace #HouseOfLivingBread #Romans10 #VancouverChurch.
-
-> Does your righteousness have a language? 🎙️
->
-> In "Language of Righteousness," part of our Grace for Grace series, Pastor Umesh opens Romans 5 and Romans 10 and shows how the gift of righteousness changes the way we think, pray and come before God.
->
-> The full sermon is now on YouTube. Link in bio.
->
-> #GraceForGrace #HouseOfLivingBread #Romans10 #VancouverChurch
-
-## Other post types
-
-| Type | Ground | Layout |
+| Post | Ground | Layout |
 | --- | --- | --- |
-| **Sunday invite** | Photo with navy overlay | `label` day and time, headline in `display-l`, monogram bottom-left |
-| **Sermon post** | Sermon stage | As above |
-| **Sermon quote** | `navy` | The quote in Playfair 400 (or italic for scripture), 56–72 px, `white`, one phrase in `gold`; preacher and message title in `label` |
-| **Scripture** | `paper` or `navy` | `verse` style large, reference in `label`; monogram small at the bottom |
-| **Event** | Photo or `navy` | Event name, date, time, place, one action. See *Events* |
-| **Announcement** | `white` or `paper` | Headline with italic gold word, two lines of `body`, button-styled action |
-| **Photo recap** | Photo only | No text on the photo; words go in the caption. Carousel of 3–10 images |
-| **Carousel teaching** | `navy` and `paper` alternating | Slide 1 hook, slides 2–6 one point each, last slide the invite with the lockup |
+| **This Sunday** (`ig-sunday`) | `paper` | Day and time label top left, monogram top right. *There’s a* **seat** *for you.* at 172 px with the italic word in `gold-ink`. The table ring (one gold seat) bleeds off the bottom-right corner. Address and *Coffee is on from 9:30 a.m.* bottom left. |
+| **New message** (`ig-message`) | `navy` | Label NEW MESSAGE · SERIES. The italic gold word over the title, Pastor Umesh cut out standing in a `paper` disc. WATCH ON YOUTUBE · LINK IN BIO, monogram bottom right. |
+| **Verse** (`ig-verse`) | `navy` | The verse centred in Playfair italic inside a large table ring, reference as a `gold` label, monogram at the foot. |
+| **Quote** (`ig-word`) | `paper` | A large `gold-ink` quote mark, the scripture in Playfair 92 px with one italic phrase, reference and translation as a label, a hairline and the series name at the foot. |
+| **Event** (`ig-family`, `ig-christmas`) | Either | A circle photo or the table ring, the event name with one italic word, one line of when and where. |
+| **Sunday recap carousel** (`car-1` to `car-3`) | `navy` cover, `paper` inside | Cover in the thumbnail's style; one idea per slide numbered *01, 02* in italic gold with its verse; last slide is the table with *Watch the full message.* Posted Monday. |
+| **Story** (`story`) | `paper` | 1080 x 1920, keep 250 px top and 340 px bottom clear. *Come hungry.*, a circle photo, time and address. |
+
+**Caption:** keep the voice: a short hook, one sentence on the message, one call to action, then three or four hashtags (#GraceForGrace #HouseOfLivingBread #Romans10 #VancouverChurch). One emoji at most.
 
 ## Rules
 
