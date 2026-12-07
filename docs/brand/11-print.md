@@ -14,8 +14,8 @@ Printed pieces are held and kept, so they should feel like a good invitation: wa
 
 | Item | Size | Design |
 | --- | --- | --- |
-| **Business card** | 3.5 x 2 in | Front: `navy`, `holb-lockup-flat-gold.svg` centred (gold foil when budget allows). Back: `white` or cream stock, name in Playfair 400 14 pt, role in `label` 7 pt `gold-ink`, phone, email, website in Montserrat 8 pt `navy`. Optional: John 6:51 in `verse` at the bottom. |
-| **Letterhead** | Letter, 8.5 x 11 in | `holb-lockup-antique-gold.svg` top-left at 1.75 in wide; address, phone, email, website in `caption` along the bottom margin above a `line` hairline. Body in Montserrat 10.5 pt. |
+| **Business card** | 3.5 x 2 in, 400 gsm | Front: `paper` (parchment) stock, `holb-lockup-navy.svg` centred at 1.4 in wide. Back: `navy` stock, name in Playfair 400 14 pt `white`, role in `label` 7 pt `gold`, phone, email and website in Montserrat 8 pt, `holb-monogram-flat-gold.svg` bottom right (gold foil when budget allows). Optional: John 6:51 in `verse` at the bottom. See `mockups/stationery.jpg`. |
+| **Letterhead** | Letter, 8.5 x 11 in | `holb-lockup-navy.svg` top-left at 2.4 in wide; address, phone and email top-right in `label` `navy`; a `gold` hairline under the header. Body in Montserrat 11 pt `navy`, greeting and sign-off in Playfair italic. Website and the small table ring along the bottom margin. See `mockups/stationery.jpg`. |
 | **Envelope (#10)** | 9.5 x 4.125 in | Monogram navy, 0.9 in wide, top-left, return address beside it in `caption`. |
 | **Notecard / thank-you card** | A2, 5.5 x 4.25 in folded | Front: `navy` with the gold monogram centred, or the brand line in Playfair. Inside blank on cream. |
 | **Invite card** (hand out to friends) | 4 x 6 in | Front: photo with navy overlay and *There's a seat at the table for you.* Back: `paper`, Sunday time, address, map pin, QR code to Plan a Visit, lockup. |
