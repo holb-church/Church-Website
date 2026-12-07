@@ -19,7 +19,7 @@ The **metallic gold** of the logo is a vertical gradient of 29 stops. Its four a
 
 ## Proportion
 
-About **60% navy, 30% white or paper, 10% gold.** A navy-led piece (thumbnail, slide, sign) uses white for text and gold for one or two touches. A white-led piece (website section, letter, bulletin) uses navy for text and `gold-ink` for one or two touches. Gold is never a large flat background.
+About **60% navy, 30% white or paper, 10% gold.** A navy-led piece (thumbnail, sign) uses white for text and gold for one or two touches. A white-led piece (website section, Sunday slide, letter, bulletin) uses navy for text and `gold-ink` for one or two touches. Gold is never a large flat background.
 
 ## Text pairs that pass
 

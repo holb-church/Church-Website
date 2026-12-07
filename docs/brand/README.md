@@ -44,7 +44,7 @@ Vision: *Revealing Jesus, transforming lives, restoring hearts.*
 
 ## Visual foundations
 
-- **Two grounds.** `navy` (#011A40), the logo's own, and `paper` (parchment). Alternate them. The Edition 01 sermon stage (radial blue glow and halo) is retired.
+- **Two grounds.** `navy` (#011A40), the logo's own, and `paper` (parchment). Alternate them. The Edition 01 sermon stage (radial blue glow and halo) is retired. Sunday screens and presentations always use `paper`, never navy: see *Sunday screens*.
 - **Colour.** `navy` is the ground of the brand; `white` (warm white, not pure white) and `paper` are the light grounds; `gold` is gold on navy; `gold-ink` is gold on light; `ink-soft` is secondary text; `line` is hairlines. Full pairs and contrast ratios are in *Colour*.
 - **Type.** Headlines `display-xl`, `display-l`, `display-m` in Playfair Display 400 with tight tracking (-0.02em). Running text `body` and `lede` in Montserrat. Eyebrows, dates and scripture citations in `label`: Montserrat 600, uppercase, tracked 0.3em. Thumbnails only: `thumbnail-title` (Playfair 700).
 - **Layout.** Left-aligned text, a strong left edge, lots of air. Full-bleed photographs and full-width navy bands alternate with white sections. Centre only ceremonial pieces: title slides, covers, signage, the end card.

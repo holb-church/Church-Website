@@ -9,7 +9,8 @@ Finished examples of every template in the brand book, as JPG, plus the HTML sou
 | `ig-sunday`, `ig-message`, `ig-verse`, `ig-word`, `ig-family`, `ig-christmas` | Feed posts | 1080 x 1350 |
 | `car-1` to `car-3` | Sunday recap carousel | 1080 x 1350 |
 | `story.jpg` | Story | 1080 x 1920 |
-| `screen.jpg` | Sunday welcome slide | 16:9 |
+| `screen.jpg` | Sunday welcome slide, parchment ground | 16:9 (shown at the screen's ratio) |
+| `slide-lyric.jpg`, `slide-verse.jpg` | Sunday lyric and scripture slides, parchment ground | 1920 x 1080 |
 | `banner.jpg`, `shelter.jpg` | Street banner and bus shelter ad | print artwork, shown small |
 
 The product and signage photos in `../mockups/` were generated for the brand book with the real logo files applied. They show how merch should look; ask the printer for their own proof before ordering.
