@@ -46,4 +46,4 @@ The old sermon-stage post (radial glow, halo, play icon and pill) is retired. Ev
 House of Living Bread Church · Vancouver
 A place to encounter Jesus, a family to belong to, and a life to grow in.
 Sundays 10 a.m. · 6625 Fraser St
-houseoflivingbread.com
+holb.ca

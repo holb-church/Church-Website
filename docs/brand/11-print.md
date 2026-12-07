@@ -30,4 +30,4 @@ Printed pieces are held and kept, so they should feel like a good invitation: wa
 
 ## QR codes
 
-Black or `navy` on white with a quiet zone of four modules; at least 0.8 in (20 mm) square; label it with where it goes (*Plan your visit*). Never gold, never on a photo. Link to a short page on houseoflivingbread.com, not to a raw form.
+Black or `navy` on white with a quiet zone of four modules; at least 0.8 in (20 mm) square; label it with where it goes (*Plan your visit*). Never gold, never on a photo. Link to a short page on holb.ca, not to a raw form.

@@ -80,7 +80,7 @@ Vision: *Revealing Jesus, transforming lives, restoring hearts.*
 - Times: **10 a.m.**, **6 p.m. to 7:30 p.m.**, **Sundays at 10 a.m.** Dates: **Sunday, December 7**. No leading zeros, no "10:00AM".
 - Pastors: **Pastors Umesh and Sweta Koli**, then **Pastor Umesh**, **Pastor Sweta**.
 - Pronouns for God are capitalised: He, Him, His.
-- Address: 6625 Fraser St, Vancouver, BC V5X 3T6. Web: houseoflivingbread.com. Email: info@holb.ca. Phone: 604-404-8556. Instagram: @_houseoflivingbread_. YouTube: @HouseofLivingBread.
+- Address: 6625 Fraser St, Vancouver, BC V5X 3T6. Web: holb.ca. Email: info@holb.ca. Phone: 604-404-8556. Instagram: @_houseoflivingbread_. YouTube: @HouseofLivingBread.
 
 ## Making something new: the checklist
 

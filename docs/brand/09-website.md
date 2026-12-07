@@ -1,6 +1,6 @@
 # Website
 
-houseoflivingbread.com is the most complete expression of the brand and its code is the source of the colour and type tokens here. New pages and features should be built from what is already there.
+holb.ca, the website, is the most complete expression of the brand and its code is the source of the colour and type tokens here. New pages and features should be built from what is already there.
 
 ## Structure
 
