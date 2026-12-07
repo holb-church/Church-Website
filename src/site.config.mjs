@@ -8,8 +8,8 @@ export const site = {
   fullName: 'House of Living Bread Church',
   shortName: 'HOLB',
   // The live web address, no trailing slash. Used for Google, the sitemap and share previews.
-  // houseoflivingbread.com, holb.church and holb.ca all redirect here (Vercel → Settings → Domains).
-  url: process.env.SITE_URL || (process.env.VERCEL ? 'https://www.houseoflivingbread.com' : 'http://localhost:4321'),
+  // holb.ca is the main domain. www.holb.ca, houseoflivingbread.com and holb.church redirect here (Vercel → Settings → Domains).
+  url: process.env.SITE_URL || (process.env.VERCEL ? 'https://holb.ca' : 'http://localhost:4321'),
 
   tagline: 'A place to encounter Jesus, a family to belong to, and a life to grow in.',
 
