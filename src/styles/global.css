@@ -55,8 +55,15 @@ blockquote { margin: 0; }
 .btn-gold:hover { background: transparent; color: var(--gold); }
 .btn-line { background: transparent; color: var(--navy); }
 .btn-line:hover { background: var(--navy); color: var(--white); }
-.on-navy .btn-line, .hero .btn-line { color: var(--white); border-color: rgba(255,253,249,.7); }
-.on-navy .btn-line:hover, .hero .btn-line:hover { background: var(--white); color: var(--navy); }
+/* On navy (hero, statement bands, footer, menu) a navy or navy-outlined button would disappear, so flip it to white.
+   The outline button keeps a white frame and white text; hover and keyboard focus fill it white. */
+.on-navy .btn-line, .hero .btn-line, .band .btn-line, .site-footer .btn-line, .menu .btn-line { color: var(--white); border-color: rgba(255,253,249,.7); }
+.on-navy .btn-line:hover, .hero .btn-line:hover, .band .btn-line:hover, .site-footer .btn-line:hover, .menu .btn-line:hover,
+.on-navy .btn-line:focus-visible, .hero .btn-line:focus-visible, .band .btn-line:focus-visible, .site-footer .btn-line:focus-visible, .menu .btn-line:focus-visible { background: var(--white); border-color: var(--white); color: var(--navy); }
+.band .btn:not(.btn-gold):not(.btn-line), .site-footer .btn:not(.btn-gold):not(.btn-line) { background: var(--white); border-color: var(--white); color: var(--navy); }
+.band .btn:not(.btn-gold):not(.btn-line):hover, .site-footer .btn:not(.btn-gold):not(.btn-line):hover { background: transparent; color: var(--white); }
+/* Keyboard focus ring: gold-ink is too dim on navy, so use the brighter gold there. */
+.hero :focus-visible, .band :focus-visible, .site-footer :focus-visible, .menu :focus-visible, .cookie-note :focus-visible, .on-navy :focus-visible { outline-color: var(--gold); }
 .arrow { display: inline-flex; align-items: center; gap: .7rem; font: 600 .74rem/1 var(--text); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; padding-block: .9rem; border-bottom: 1px solid var(--gold); }
 .arrow::after { content: "→"; font-size: 1.1rem; letter-spacing: 0; transition: transform .25s; }
 .arrow:hover::after { transform: translateX(.4rem); }
