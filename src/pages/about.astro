@@ -12,13 +12,13 @@ const vision = [
   { title: 'Building a family of faith', text: 'Church is more than a Sunday gathering. It is a family of friendship, discipleship and growth, where people are known, strengthened and equipped for their God-given purpose.', verse: 'You are no longer strangers and foreigners, but fellow citizens with the saints and members of the household of God.', ref: 'Ephesians 2:19' },
 ];
 ---
-<Base title="About" description={`${site.fullName} is a church in Vancouver, BC, led by Pastors Umesh and Sweta Koli. Our vision: revealing Jesus, transforming lives, restoring hearts.`}>
+<Base title="About" description={`${site.fullName} (${site.shortName}) is a church family on Fraser Street in ${site.area}. Our vision: revealing Jesus, transforming lives, restoring hearts.`}>
   <section class="opener opener-table">
     <div class="wrap">
       <div class="copy">
         <span class="label">About</span>
         <h1>There's a seat at the table <em>for you.</em></h1>
-        <p class="lede">{site.fullName} is a church family in Vancouver: a place to encounter Jesus, a family to belong to, and a life to grow in.</p>
+        <p class="lede">{site.fullName} ({site.shortName}) is a church family on Fraser Street in {site.area}: a place to encounter Jesus, a family to belong to, and a life to grow in.</p>
         <div class="actions"><a class="arrow" href="#vision">Our vision</a><a class="arrow" href="#pastors">Our pastors</a></div>
       </div>
       <Table />

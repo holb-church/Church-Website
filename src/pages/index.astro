@@ -10,7 +10,7 @@ const special = site.specialServices.filter((e) => e.date >= today);
 const longDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
 const g = site.gatherings;
 ---
-<Base overHero description={`${site.fullName} in South Vancouver, BC: a place to encounter Jesus, a family to belong to, and a life to grow in. Join us Sundays at 10 a.m. at ${site.address.street}.`}>
+<Base overHero description={`${site.fullName} (${site.shortName}) is a church on Fraser Street in ${site.area}. Join us Sundays at 10 a.m. at ${site.address.street}. Everyone is welcome.`}>
   <Fragment slot="head"><link rel="preload" as="image" href="/photo-table.jpg" media="(min-width: 52.01rem)" /></Fragment>
 
   <section class="hero">
@@ -20,8 +20,8 @@ const g = site.gatherings;
     </picture>
     <div class="wrap">
       <div class="hero-copy">
-        <p class="hero-name">{site.fullName} <span>Vancouver, BC</span></p>
-        <h1>A place to <em>encounter Jesus.</em></h1>
+        <h1 class="hero-name">{site.fullName} <span>{site.area}, BC</span></h1>
+        <p class="hero-title">A place to <em>encounter Jesus.</em></p>
         <p class="lede">A family to belong to, and a life to grow in. There is a seat at the table for you this Sunday.</p>
         <div class="actions">
           <a class="btn btn-gold" href="/visit">Plan your visit</a>

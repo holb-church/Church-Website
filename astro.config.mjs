@@ -9,6 +9,6 @@ export default defineConfig({
   adapter: vercel({
     webAnalytics: { enabled: true },
   }),
-  redirects: { '/sermons': '/teachings' },
-  integrations: [sitemap({ filter: (page) => !/\/(thanks|sermons)\/?$/.test(page) && (site.giveUrl || !page.includes('/give')) })],
+  redirects: { '/sermons': '/teachings', '/location': '/visit', '/directions': '/visit' },
+  integrations: [sitemap({ filter: (page) => !/\/(thanks|sermons|location|directions)\/?$/.test(page) && (site.giveUrl || !page.includes('/give')) })],
 });

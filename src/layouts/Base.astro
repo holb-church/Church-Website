@@ -4,7 +4,7 @@ import { site, fullAddress, mapsLink, telLink } from '../site.config.mjs';
 import Socials from '../components/Socials.astro';
 
 const { title, description = site.tagline, noindex = false, overHero = false } = Astro.props;
-const pageTitle = title ? `${title} | ${site.fullName}` : `${site.fullName} | Vancouver, BC`;
+const pageTitle = title ? `${title} | ${site.fullName}` : `${site.fullName} (${site.shortName}) | Fraser St, Vancouver`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogImage = new URL('/og.jpg', Astro.site).href;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -20,30 +20,69 @@ const menu = [
 ];
 const socials = Object.entries(site.social).filter(([, url]) => url);
 
+// Structured data Google reads to understand who and where we are. One graph so the church,
+// the website and each page point at each other, and every name people search for maps to this church.
+const churchId = `${site.url}/#church`;
+const address = {
+  '@type': 'PostalAddress',
+  streetAddress: site.address.street,
+  addressLocality: site.address.city,
+  addressRegion: site.address.region,
+  postalCode: site.address.postalCode,
+  addressCountry: site.address.country,
+};
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Church',
-  name: site.name,
-  alternateName: [site.fullName, site.shortName],
-  description: site.tagline,
-  url: site.url,
-  logo: new URL('/icon-512.png', Astro.site).href,
-  image: ogImage,
-  ...(site.phone ? { telephone: '+1-' + site.phone } : {}),
-  email: site.email,
-  founder: [{ '@type': 'Person', name: 'Umesh Koli' }, { '@type': 'Person', name: 'Sweta Koli' }],
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: site.address.street,
-    addressLocality: site.address.city,
-    addressRegion: site.address.region,
-    postalCode: site.address.postalCode,
-    addressCountry: site.address.country,
-  },
-  openingHoursSpecification: site.services.map((s) => ({
-    '@type': 'OpeningHoursSpecification', dayOfWeek: s.day, opens: s.start, closes: s.end,
-  })),
-  sameAs: socials.map(([, url]) => url),
+  '@graph': [
+    {
+      '@type': 'Church',
+      '@id': churchId,
+      name: site.fullName,
+      alternateName: [site.name, ...site.alternateNames.filter((n) => n !== site.fullName)],
+      description: `${site.fullName} (${site.shortName}) is a Christian church on Fraser Street in ${site.area}, BC. ${site.tagline} Sunday service at 10 a.m.`,
+      slogan: site.tagline,
+      url: `${site.url}/`,
+      logo: new URL('/icon-512.png', Astro.site).href,
+      image: [ogImage, new URL('/photo-table.jpg', Astro.site).href],
+      ...(site.phone ? { telephone: '+1-' + site.phone } : {}),
+      email: site.email,
+      founder: [{ '@type': 'Person', name: 'Umesh Koli' }, { '@type': 'Person', name: 'Sweta Koli' }],
+      address,
+      geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+      ...(site.googleMapsUrl ? { hasMap: site.googleMapsUrl } : {}),
+      areaServed: [
+        { '@type': 'Place', name: `${site.neighbourhood}, Vancouver` },
+        { '@type': 'Place', name: site.area },
+        { '@type': 'City', name: 'Vancouver' },
+        { '@type': 'City', name: 'Burnaby' },
+      ],
+      isAccessibleForFree: true,
+      publicAccess: true,
+      openingHoursSpecification: site.services.map((s) => ({
+        '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${s.day}`, opens: s.start, closes: s.end,
+      })),
+      sameAs: [...socials.map(([, url]) => url), ...(site.googleMapsUrl ? [site.googleMapsUrl] : [])],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.fullName,
+      alternateName: [site.shortName, site.name],
+      inLanguage: 'en-CA',
+      publisher: { '@id': churchId },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: pageTitle,
+      description,
+      isPartOf: { '@id': `${site.url}/#website` },
+      about: { '@id': churchId },
+      inLanguage: 'en-CA',
+    },
+  ],
 };
 // Upcoming special services (Christmas and so on) as events Google can show in search.
 const today = new Date().toISOString().slice(0, 10);
@@ -52,7 +91,7 @@ const events = site.specialServices.filter((e) => e.date >= today).map((e) => ({
   startDate: `${e.date}T${e.start}:00-08:00`, endDate: `${e.date}T${e.end}:00-08:00`,
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
   description: e.blurb, isAccessibleForFree: true,
-  location: { '@type': 'Place', name: site.fullName, address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, postalCode: site.address.postalCode, addressCountry: site.address.country } },
+  location: { '@type': 'Place', name: site.fullName, address },
   organizer: { '@type': 'Organization', name: site.fullName, url: site.url },
 }));
 ---
@@ -68,12 +107,19 @@ const events = site.specialServices.filter((e) => e.date >= today).map((e) => ({
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:site_name" content={site.fullName} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.fullName} logo`} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" />
