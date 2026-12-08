@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..700;1,400&family=Playfair+Display:ital,wght@0,400..700;1,400..600&display=swap');
+:root{--navy:#011A40;--navy2:#0A2550;--ink:#00102A;--gold:#D9B562;--goldink:#8F6C1C;--paper:#F6F1E6;--flour:#FBF8F1;--wheat:#E9DCC0;--crust:#9A5A2C;--white:#FFFDF9;
+--serif:'Playfair Display',Georgia,serif;--sans:'Montserrat',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#555;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.art{position:relative;overflow:hidden;margin:20px}
+.paper{background:var(--paper);color:var(--navy)}
+.navy{background:var(--navy);color:var(--paper)}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:50;opacity:.55;mix-blend-mode:multiply;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .08  0 0 0 0 .05  0 0 0 .16 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.navy.grain::after{mix-blend-mode:screen;opacity:.35;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .9  0 0 0 0 .85  0 0 0 0 .75  0 0 0 .10 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.lab{font-family:var(--sans);font-weight:600;text-transform:uppercase;letter-spacing:.24em;font-size:20px}
+.serif{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;line-height:.95}
+.it{font-style:italic;font-weight:400}
+.abs{position:absolute}
+.gold{color:var(--gold)} .goldink{color:var(--goldink)} .pap{color:var(--paper)} .nv{color:var(--navy)}
+.rule{height:2px;background:currentColor;opacity:.9}
+.circle{border-radius:50%;overflow:hidden}
