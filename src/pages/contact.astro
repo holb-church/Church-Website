@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Form from '../components/Form.astro';
 import { site, fullAddress, mapsLink, telLink } from '../site.config.mjs';
 ---
-<Base title="Contact" description={`Contact ${site.fullName}: ${fullAddress}. Send us a question, a prayer request or just a hello.`}>
+<Base title="Contact" description={`Contact ${site.fullName} (${site.shortName}) at ${fullAddress}: call ${site.phone}, email ${site.email}, or send a question or prayer request.`}>
   <section class="opener">
     <div class="wrap">
       <span class="label">Contact</span>

@@ -8,6 +8,7 @@ const { id = 'find', tint = false, routes = false } = Astro.props;
       <div class="stack">
         <span class="label">Find the house</span>
         <h2>6625 Fraser <em>Street.</em></h2>
+        <p class="soft">{site.fullName} is on Fraser Street in {site.area}'s {site.neighbourhood} neighbourhood, {site.crossStreets}, a two-minute walk south of 49th Avenue.</p>
       </div>
       <dl class="facts">
         <div><dt>When</dt><dd>{site.services[0].label}</dd></div>

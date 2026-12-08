@@ -113,8 +113,9 @@ blockquote { margin: 0; }
 .hero picture img { object-fit: cover; object-position: 55% 40%; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(1,26,64,.55) 0%, rgba(1,26,64,.1) 30%, rgba(1,26,64,.25) 55%, rgba(1,26,64,.92) 100%); }
 .hero .wrap { position: relative; z-index: 1; width: 100%; padding-block: 9rem clamp(2.5rem, 5vw, 4rem); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; align-items: end; }
-.hero h1 { font-size: clamp(3rem, 7.6vw, 6.4rem); }
-.hero h1 em { color: var(--gold); }
+/* The church name is the page's h1 (.hero-name); the big welcome line is styled like a heading. */
+.hero-title { font-family: var(--display); font-weight: 500; line-height: 1.04; text-wrap: balance; margin: 0; letter-spacing: -0.02em; font-size: clamp(3rem, 7.6vw, 6.4rem); }
+.hero-title em { font-style: italic; color: var(--gold); }
 .hero .lede { color: rgba(255,253,249,.9); }
 .hero-copy { display: flex; flex-direction: column; gap: 1.6rem; align-items: flex-start; }
 .next { display: flex; flex-direction: column; gap: .25rem; padding-left: 1.2rem; border-left: 1px solid var(--gold); justify-self: end; }

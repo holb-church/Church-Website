@@ -11,6 +11,9 @@ const faqs = [
   { q: 'What should I wear?', a: 'Whatever you would wear to a friend’s place for a meal. Some of us dress up and some of us keep it casual. Both are perfect.' },
   { q: 'Can I bring my children?', a: 'Please do. We have a kids’ ministry with caring teachers who help children learn about Jesus in a way they enjoy, so you can settle into the service. Bring snacks if your little one needs them; we won’t tell.' },
   { q: 'How do I get there?', a: `We are at ${fullAddress}. There is plenty of free street parking nearby, and buses run along Fraser Street.`, link: { href: '#directions', label: 'Full directions' } },
+  { q: 'Where exactly is the church?', a: `${site.fullName} is at ${fullAddress}, on Fraser Street in ${site.area}'s ${site.neighbourhood} neighbourhood, ${site.crossStreets}. It is a short drive from Victoria–Fraserview, Killarney, Marpole and Oakridge, and about ten minutes' drive from Metrotown in Burnaby.`, link: { href: '#directions', label: 'Map and transit' } },
+  { q: 'What does HOLB stand for?', a: `HOLB is short for ${site.name}. The name comes from Jesus' words in John 6:51, “I am the living bread which came down from heaven.”`, link: { href: '/about#story', label: 'The story behind our name' } },
+  { q: 'Are you the same church as House of Bread Church?', a: `No. ${site.fullName} (${site.shortName}) is its own church, meeting at ${fullAddress}. If you are looking for the church on Fraser Street in South Vancouver, you have found us.` },
   { q: 'Do I have to be a Christian to come?', a: 'Come as you are. Bring your questions, your doubts or plain curiosity. Everyone at this table started as a guest.' },
   // In Pastor Umesh's words (December 2026), with light grammar edits only.
   { q: 'What do you believe?', a: 'We believe in the simplicity of the gospel: Jesus died and rose again for our sins, and we are saved by grace through faith in Christ Jesus. We believe in God the Father, the Son and the Holy Spirit. We believe in water baptism, and in speaking in tongues as the Spirit of God leads.' },
@@ -20,7 +23,7 @@ const faqSchema = {
   mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 ---
-<Base title="Plan a Visit" description={`Visiting ${site.fullName} for the first time? The service starts Sundays at 10 a.m. at ${site.address.street}, Vancouver. Here is what to expect.`}>
+<Base title="Plan a Visit: Sundays on Fraser Street" description={`Visiting ${site.fullName} (${site.shortName})? Sunday service is at 10 a.m. at ${site.address.street} in ${site.area}. Directions, parking, transit and what to expect.`}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <section class="opener">
     <div class="wrap">

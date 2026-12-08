@@ -7,6 +7,8 @@ export const site = {
   // The name with "Church", used where visitors and Google need to know what we are.
   fullName: 'House of Living Bread Church',
   shortName: 'HOLB',
+  // Other names people search for. Used in Google's structured data so every spelling points to this church.
+  alternateNames: ['HOLB', 'HOLB Church', 'House of Living Bread Church', 'House of Living Bread Church Vancouver', 'House of Living Bread Vancouver'],
   // The live web address, no trailing slash. Used for Google, the sitemap and share previews.
   // holb.ca is the main domain. www.holb.ca, houseoflivingbread.com and holb.church redirect here (Vercel → Settings → Domains).
   url: process.env.SITE_URL || (process.env.VERCEL ? 'https://holb.ca' : 'http://localhost:4321'),
@@ -20,6 +22,14 @@ export const site = {
     postalCode: 'V5X 3T6',
     country: 'CA',
   },
+  // Where we are, in plain words. Checked against OpenStreetMap (Dec 2026): 6625 Fraser St sits in the Sunset neighbourhood.
+  neighbourhood: 'Sunset',
+  area: 'South Vancouver',
+  crossStreets: 'between East 50th and 51st Avenue',
+  // Map pin for Google's structured data (OpenStreetMap, Dec 2026).
+  geo: { lat: 49.22429, lng: -123.09121 },
+  // The church's Google Business Profile on Google Maps (same listing as the review link below).
+  googleMapsUrl: 'https://maps.google.com/?cid=4434609177800900453',
   // Shown in the footer, contact page and directions. Leave empty to hide every phone link.
   phone: '604-404-8556',
   // Forwards to the church Gmail (Namecheap → holb.ca → Redirect Email). Replies go out as this address via Gmail "Send mail as".
