@@ -10,7 +10,7 @@ const e = site.specialServices.find((s) => s.rsvp === '/rsvp');
 const longDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
 const past = !e || e.date < new Date().toISOString().slice(0, 10);
 ---
-<Base title="RSVP for Christmas Day" description={`Join ${site.fullName} on Christmas Day${e ? `, ${longDate(e.date)}` : ''}: coffee from ${e?.coffee ?? '9 a.m.'}, service at ${e?.time ?? '10 a.m.'}, then lunch together at ${site.address.street}, Vancouver. Let us know you're coming.`}>
+<Base title="RSVP for Christmas Day" description={`Join ${site.fullName} on Christmas Day${e ? `, ${longDate(e.date)}` : ''}: coffee from ${e?.coffee ?? '9:30 a.m.'}, service at ${e?.time ?? '10 a.m.'}, then lunch together at ${site.address.street}, Vancouver. Let us know you're coming.`}>
   <section class="opener xmas-opener">
     <div class="wrap">
       <div class="copy">
@@ -31,7 +31,7 @@ const past = !e || e.date < new Date().toISOString().slice(0, 10);
       <div class="stack">
         <span class="label">Order of the day</span>
         <dl class="facts">
-          <div><dt>Coffee</dt><dd>From {e?.coffee ?? '9 a.m.'}</dd></div>
+          <div><dt>Coffee</dt><dd>From {e?.coffee ?? '9:30 a.m.'}</dd></div>
           <div><dt>Service</dt><dd>{e?.time ?? '10 a.m.'}</dd></div>
           <div><dt>Lunch</dt><dd>Right after, all together. Seconds encouraged.</dd></div>
           <div><dt>Where</dt><dd><a href={mapsLink} target="_blank" rel="noopener">{fullAddress}</a></dd></div>
@@ -47,7 +47,7 @@ const past = !e || e.date < new Date().toISOString().slice(0, 10);
         </div>
       ) : (
         <div class="stack">
-          <h2>Coming for <em>lunch?</em></h2>
+          <h2>Staying for <em>lunch?</em></h2>
           <Form subject="Christmas RSVP" button="Count me in" id="xmas-rsvp" thanks="/rsvp/thanks" note="We use your details only to plan lunch and, if needed, to get in touch about Christmas Day.">
             <div class="field"><label for="r-name">Your name</label><input id="r-name" name="name" data-label="Name" autocomplete="name" required /></div>
             <div class="row">

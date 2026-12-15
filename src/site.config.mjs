@@ -70,7 +70,7 @@ export const site = {
   // Special services. Each one shows on the home page until the day after it, then hides itself.
   specialServices: [
     // `rsvp` adds an RSVP button on the home page.
-    { name: 'Christmas Day Service', date: '2026-12-25', time: '10 a.m.', start: '10:00', end: '13:00', coffee: '9 a.m.', rsvp: '/rsvp', blurb: 'Celebrate the birth of Jesus with us on Christmas morning, then stay for lunch together. Bring the whole family; everyone is welcome.' },
+    { name: 'Christmas Day Service', date: '2026-12-25', time: '10 a.m.', start: '10:00', end: '13:00', coffee: '9:30 a.m.', rsvp: '/rsvp', blurb: 'Celebrate the birth of Jesus with us on Christmas morning, then stay for lunch together. Bring the whole family; everyone is welcome.' },
   ],
 
   social: {
