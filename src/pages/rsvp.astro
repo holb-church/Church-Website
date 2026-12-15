@@ -1,0 +1,75 @@
+---
+// Christmas Day RSVP. Short link for Instagram and print: holb.ca/rsvp
+// Each reply arrives in the church inbox as an email titled "Christmas RSVP: <name>, <adults> adults, <children> children".
+// Details (date, times) come from the Christmas entry in specialServices in src/site.config.mjs.
+import Base from '../layouts/Base.astro';
+import Form from '../components/Form.astro';
+import { site, fullAddress, mapsLink } from '../site.config.mjs';
+
+const e = site.specialServices.find((s) => s.rsvp === '/rsvp');
+const longDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
+const past = !e || e.date < new Date().toISOString().slice(0, 10);
+---
+<Base title="RSVP for Christmas Day" description={`Join ${site.fullName} on Christmas Day${e ? `, ${longDate(e.date)}` : ''}: coffee from ${e?.coffee ?? '9 a.m.'}, service at ${e?.time ?? '10 a.m.'}, then lunch together at ${site.address.street}, Vancouver. Let us know you're coming.`}>
+  <section class="opener xmas-opener">
+    <div class="wrap">
+      <div class="copy">
+        <span class="label">Christmas Day{e && ` · ${longDate(e.date)}`}</span>
+        <h1>Save a seat for <em>Christmas.</em></h1>
+        <p class="lede">Worship, the story of Jesus' birth, and a long lunch together. Bring your friends and family. Everyone is welcome at our table.</p>
+        <div class="actions"><a class="btn" href="#rsvp">I'm coming</a></div>
+      </div>
+      <figure class="xmas-photo">
+        <img src="/christmas-wreath.jpg" alt="A smiling face peeking through a Christmas wreath with red and blue bows" width="1000" height="1000" />
+        <figcaption>Dress code: festive<br />(wreath optional)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section flush-top" id="rsvp">
+    <div class="wrap two">
+      <div class="stack">
+        <span class="label">Order of the day</span>
+        <dl class="facts">
+          <div><dt>Coffee</dt><dd>From {e?.coffee ?? '9 a.m.'}</dd></div>
+          <div><dt>Service</dt><dd>{e?.time ?? '10 a.m.'}</dd></div>
+          <div><dt>Lunch</dt><dd>Right after, all together. Seconds encouraged.</dd></div>
+          <div><dt>Where</dt><dd><a href={mapsLink} target="_blank" rel="noopener">{fullAddress}</a></dd></div>
+        </dl>
+        <p class="soft">Lunch is on us. Telling us you're coming helps us set enough places, so nobody misses out.</p>
+      </div>
+
+      {past ? (
+        <div class="stack">
+          <h2>Thank you for <em>coming.</em></h2>
+          <p class="soft">Christmas Day has passed. We would love to see you on a Sunday soon.</p>
+          <a class="btn" href="/visit">Plan your visit</a>
+        </div>
+      ) : (
+        <div class="stack">
+          <h2>Coming for <em>lunch?</em></h2>
+          <Form subject="Christmas RSVP" button="Count me in" id="xmas-rsvp" thanks="/rsvp/thanks" note="We use your details only to plan lunch and, if needed, to get in touch about Christmas Day.">
+            <div class="field"><label for="r-name">Your name</label><input id="r-name" name="name" data-label="Name" autocomplete="name" required /></div>
+            <div class="row">
+              <div class="field"><label for="r-adults">Adults (including you)</label><input id="r-adults" name="adults" type="number" inputmode="numeric" min="1" max="30" value="1" required /></div>
+              <div class="field"><label for="r-kids">Children</label><input id="r-kids" name="children" type="number" inputmode="numeric" min="0" max="30" value="0" required /></div>
+            </div>
+            <div class="field"><label for="r-diet">Allergies or food needs (optional)</label><input id="r-diet" name="allergies_or_food_needs" placeholder="e.g. nut allergy, vegetarian" /></div>
+            <div class="field"><label for="r-contact">Phone or email (optional)</label><input id="r-contact" name="phone_or_email" autocomplete="email" placeholder="In case plans change" /></div>
+          </Form>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Put the name and headcount in the email title, so replies are easy to count in the inbox.
+  const form = document.getElementById('xmas-rsvp') as HTMLFormElement | null;
+  form?.addEventListener('submit', () => {
+    const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+    const a = Number(v('adults')) || 1, c = Number(v('children')) || 0;
+    (form.elements.namedItem('subject') as HTMLInputElement).value =
+      `Christmas RSVP: ${v('name')}, ${a} adult${a === 1 ? '' : 's'}, ${c} child${c === 1 ? '' : 'ren'}`;
+  });
+</script>

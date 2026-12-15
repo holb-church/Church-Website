@@ -73,10 +73,10 @@ const g = site.gatherings;
         <div class="stack">
           <span class="label">Celebrate with us</span>
           <h2>{e.name}</h2>
-          <p class="when">{longDate(e.date)}, {e.time} · {site.address.street}</p>
+          <p class="when">{longDate(e.date)}, {e.time}{e.coffee && ` (coffee from ${e.coffee})`} · {site.address.street}</p>
           <p class="soft">{e.blurb}</p>
         </div>
-        <a class="btn" href="/visit#save-seat">Plan your visit</a>
+        <a class="btn" href={e.rsvp || '/visit#save-seat'}>{e.rsvp ? 'RSVP' : 'Plan your visit'}</a>
       </div>
     </section>
   ))}
