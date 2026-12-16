@@ -96,6 +96,10 @@ export const site = {
   // When set, forms send straight to the church inbox. When empty, forms open the visitor's email app.
   formKey: 'c9258a26-2afa-4433-9f9f-2cedbb4e5c1d',
 
+  // Christmas RSVP sheet: the Google Apps Script web app URL that adds each RSVP as a row (script in docs/rsvp-sheet.gs).
+  // Leave '' to send RSVPs by email only.
+  rsvpSheetUrl: '',
+
   // Lead pastors. Their bio is written out on the About page (src/pages/about.astro).
   pastor: { name: 'Pastors Umesh & Sweta Koli', role: 'Founders & Lead Pastors', photo: '/pastors.jpg' },
 };

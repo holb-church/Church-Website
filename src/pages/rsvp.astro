@@ -5,6 +5,7 @@
 import Base from '../layouts/Base.astro';
 import Form from '../components/Form.astro';
 import { site, fullAddress, mapsLink } from '../site.config.mjs';
+const sheetUrl = site.rsvpSheetUrl;
 
 const e = site.specialServices.find((s) => s.rsvp === '/rsvp');
 const longDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
@@ -63,13 +64,22 @@ const past = !e || e.date < new Date().toISOString().slice(0, 10);
   </section>
 </Base>
 
-<script>
+<script define:vars={{ sheetUrl }}>
   // Put the name and headcount in the email title, so replies are easy to count in the inbox.
-  const form = document.getElementById('xmas-rsvp') as HTMLFormElement | null;
+  const form = document.getElementById('xmas-rsvp');
   form?.addEventListener('submit', () => {
-    const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+    const v = (n) => form.elements.namedItem(n).value.trim();
     const a = Number(v('adults')) || 1, c = Number(v('children')) || 0;
-    (form.elements.namedItem('subject') as HTMLInputElement).value =
+    form.elements.namedItem('subject').value =
       `Christmas RSVP: ${v('name')}, ${a} adult${a === 1 ? '' : 's'}, ${c} child${c === 1 ? '' : 'ren'}`;
+    // Also add the reply to the church's RSVP sheet, when one is set up. The email still goes either way.
+    if (sheetUrl) {
+      const body = new URLSearchParams();
+      ['name', 'adults', 'children', 'allergies_or_food_needs', 'phone_or_email', 'botcheck'].forEach((n) => {
+        const el = form.elements.namedItem(n);
+        if (el) body.set(n, el.type === 'checkbox' ? (el.checked ? '1' : '') : el.value.trim());
+      });
+      fetch(sheetUrl, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(() => {});
+    }
   });
 </script>
