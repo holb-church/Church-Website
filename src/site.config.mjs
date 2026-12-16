@@ -98,7 +98,7 @@ export const site = {
 
   // Christmas RSVP sheet: the Google Apps Script web app URL that adds each RSVP as a row (script in docs/rsvp-sheet.gs).
   // Leave '' to send RSVPs by email only.
-  rsvpSheetUrl: '',
+  rsvpSheetUrl: 'https://script.google.com/macros/s/AKfycbwh1t2YW9GcKMASFp1nAzMRQsRbLW1WAEYgIOMq35WvQ_jpKavn5SK0La5qaFZjOrD3/exec',
 
   // Lead pastors. Their bio is written out on the About page (src/pages/about.astro).
   pastor: { name: 'Pastors Umesh & Sweta Koli', role: 'Founders & Lead Pastors', photo: '/pastors.jpg' },
