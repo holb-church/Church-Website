@@ -9,10 +9,12 @@ const { id = 'find', tint = false, routes = false } = Astro.props;
         <span class="label">Find the house</span>
         <h2>6625 Fraser <em>Street.</em></h2>
         <p class="soft">{site.fullName} is on Fraser Street in {site.area}'s {site.neighbourhood} neighbourhood, {site.crossStreets}, a two-minute walk south of 49th Avenue.</p>
+        <p class="entrance-note"><strong>Our entrance is at the back.</strong> {site.entrance.steps}</p>
       </div>
       <dl class="facts">
         <div><dt>When</dt><dd>{site.services[0].label}</dd></div>
         <div><dt>Where</dt><dd><a href={mapsLink} target="_blank" rel="noopener">{fullAddress}</a></dd></div>
+        <div><dt>Entrance</dt><dd>{site.entrance.short}</dd></div>
         <div><dt>Parking</dt><dd>Plenty of free street parking nearby</dd></div>
         <div><dt>Transit</dt><dd>Buses run along Fraser Street, close to the door</dd></div>
         {site.phone && <div><dt>Call</dt><dd><a href={telLink}>{site.phone}</a></dd></div>}

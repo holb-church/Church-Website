@@ -9,6 +9,7 @@ const e = site.specialServices.find((s) => s.rsvp === '/rsvp');
       <span class="label">You're on the list</span>
       <h1>See you at <em>the table.</em></h1>
       <p class="lede">Thank you for letting us know. Coffee is on from {e?.coffee ?? '9:30 a.m.'} on Christmas morning, and the service starts at {e?.time ?? '10 a.m.'}. Lunch follows, so come hungry.</p>
+      <p class="entrance-note"><strong>Our entrance is at the back.</strong> {site.entrance.steps}</p>
       <div class="actions"><a class="btn" href="/visit#directions">How to find us</a><a class="btn btn-line" href="/">Back to home</a></div>
     </div>
   </section>
