@@ -443,3 +443,14 @@ button.basket[aria-current="true"] { background: var(--gold); transform: scale(1
 .teaching-search input { font: inherit; font-size: 1.1rem; color: var(--navy); background: var(--white); border: 1px solid var(--navy); border-radius: 0; padding: .85rem 1rem; width: 100%; }
 .teaching-search input:focus { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
 .teaching-grid li[hidden] { display: none; }
+
+/* Christmas RSVP page (/rsvp) */
+.xmas-opener .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.xmas-opener .copy { display: flex; flex-direction: column; gap: 2rem; align-items: flex-start; }
+.xmas-photo { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; justify-self: center; width: min(100%, 24rem); }
+.xmas-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; outline: 1px solid var(--navy); outline-offset: .9rem; }
+.xmas-photo figcaption { font: 600 .72rem/1.8 var(--text); letter-spacing: .3em; text-transform: uppercase; color: var(--gold-ink); text-align: center; margin-top: .6rem; }
+#rsvp h2 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); }
+#rsvp h2 em, .xmas-opener h1 em { color: var(--gold-ink); }
+#rsvp .stack > .label + .facts { margin-top: -.4rem; }
+@media (max-width: 52rem) { .xmas-opener .wrap { grid-template-columns: 1fr; } .xmas-photo { width: min(80%, 20rem); } }

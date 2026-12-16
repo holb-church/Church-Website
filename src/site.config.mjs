@@ -69,7 +69,8 @@ export const site = {
 
   // Special services. Each one shows on the home page until the day after it, then hides itself.
   specialServices: [
-    { name: 'Christmas Day Service', date: '2026-12-25', time: '10 a.m.', start: '10:00', end: '11:30', blurb: 'Celebrate the birth of Jesus with us on Christmas morning. Bring the whole family; everyone is welcome.' },
+    // `rsvp` adds an RSVP button on the home page.
+    { name: 'Christmas Day Service', date: '2026-12-25', time: '10 a.m.', start: '10:00', end: '13:00', coffee: '9:30 a.m.', rsvp: '/rsvp', blurb: 'Celebrate the birth of Jesus with us on Christmas morning, then stay for lunch together. Bring the whole family; everyone is welcome.' },
   ],
 
   social: {
@@ -94,6 +95,10 @@ export const site = {
   // Access key from web3forms.com (free; sign up with the church email).
   // When set, forms send straight to the church inbox. When empty, forms open the visitor's email app.
   formKey: 'c9258a26-2afa-4433-9f9f-2cedbb4e5c1d',
+
+  // Christmas RSVP sheet: the Google Apps Script web app URL that adds each RSVP as a row (script in docs/rsvp-sheet.gs).
+  // Leave '' to send RSVPs by email only.
+  rsvpSheetUrl: 'https://script.google.com/macros/s/AKfycbwh1t2YW9GcKMASFp1nAzMRQsRbLW1WAEYgIOMq35WvQ_jpKavn5SK0La5qaFZjOrD3/exec',
 
   // Lead pastors. Their bio is written out on the About page (src/pages/about.astro).
   pastor: { name: 'Pastors Umesh & Sweta Koli', role: 'Founders & Lead Pastors', photo: '/pastors.jpg' },

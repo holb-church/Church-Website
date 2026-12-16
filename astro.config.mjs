@@ -10,5 +10,5 @@ export default defineConfig({
     webAnalytics: { enabled: true },
   }),
   redirects: { '/sermons': '/teachings', '/location': '/visit', '/directions': '/visit' },
-  integrations: [sitemap({ filter: (page) => !/\/(thanks|sermons|location|directions)\/?$/.test(page) && (site.giveUrl || !page.includes('/give')) })],
+  integrations: [sitemap({ filter: (page) => !/\/(thanks|rsvp\/thanks|sermons|location|directions)\/?$/.test(page) && (site.giveUrl || !page.includes('/give')) })],
 });
