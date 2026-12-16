@@ -30,7 +30,7 @@ export const site = {
   // Parking is left out on purpose until the pastor has confirmed it. Photos of the route can be added later.
   entrance: {
     short: 'Around the back. Follow our sign out front.',
-    steps: "Don't worry if the front of the building looks quiet. We meet around the back! Follow our sign out front, turn left onto East 50th Avenue, then left again into the lane, and you'll find the door. Someone will be there to welcome you.",
+    steps: "Don't worry if the front of the building looks quiet. We meet around the back! Follow our sign out front, turn left onto East 50th Avenue, then left again into the lane, and you'll find the door.",
   },
   // Map pin for Google's structured data (OpenStreetMap, Dec 2026).
   geo: { lat: 49.22429, lng: -123.09121 },
