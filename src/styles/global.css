@@ -453,3 +453,7 @@ button.basket[aria-current="true"] { background: var(--gold); transform: scale(1
 #rsvp h2 em, .xmas-opener h1 em { color: var(--gold-ink); }
 #rsvp .stack > .label + .facts { margin-top: -.4rem; }
 @media (max-width: 52rem) { .xmas-opener .wrap { grid-template-columns: 1fr; } .xmas-photo { width: min(80%, 20rem); } }
+
+/* "Use the back entrance" note (Plan a Visit, home map, RSVP thank-you) */
+.entrance-note { border-left: 2px solid var(--gold); padding-left: 1.1rem; max-width: 38rem; }
+.entrance-note strong { display: block; font-family: var(--display); font-weight: 500; font-size: 1.25rem; margin-bottom: .3rem; color: var(--navy); }
