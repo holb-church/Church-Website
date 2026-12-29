@@ -185,3 +185,17 @@ document.querySelectorAll('form[data-mailto]').forEach(function (f) {
     status.textContent = !words.length ? '' : shown ? shown + (shown === 1 ? ' teaching found' : ' teachings found') : 'No teachings match "' + box.value.trim() + '". Try another word.';
   });
 })();
+
+// The pastors' welcome video: a large play button over the cover picture. Without JavaScript the normal video controls show instead.
+(function () {
+  document.querySelectorAll('[data-film]').forEach(function (film) {
+    var video = film.querySelector('video'), btn = film.querySelector('[data-film-play]');
+    video.controls = false;
+    btn.hidden = false;
+    btn.addEventListener('click', function () { video.controls = true; btn.hidden = true; video.focus(); video.play().catch(function () {}); });
+    video.addEventListener('ended', function () {
+      if (document.fullscreenElement === video && document.exitFullscreen) document.exitFullscreen();
+      video.load(); video.controls = false; btn.hidden = false;
+    });
+  });
+})();

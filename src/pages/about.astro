@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Table from '../components/Table.astro';
+import Photo from '../components/Photo.astro';
+import RingPhoto from '../components/RingPhoto.astro';
+import Film from '../components/Film.astro';
 import Quote from '../components/Quote.astro';
 import { site } from '../site.config.mjs';
 
@@ -21,17 +23,16 @@ const vision = [
         <p class="lede">{site.fullName} ({site.shortName}) is a church family on Fraser Street in {site.area}: a place to encounter Jesus, a family to belong to, and a life to grow in.</p>
         <div class="actions"><a class="arrow" href="#vision">Our vision</a><a class="arrow" href="#pastors">Our pastors</a></div>
       </div>
-      <Table />
+      <RingPhoto name="conversation" alt="Pastor Umesh listening to a friend's story after the service" position="30% 25%" priority tag />
     </div>
   </section>
 
   <section class="section" id="story">
-    <div class="wrap offset">
-      <div class="head">
+    <div class="wrap pair pair-top">
+      <Photo class="tall" name="preaching" alt="Pastor Umesh teaching on a Sunday morning" sizes="(max-width: 56rem) 90vw, 34rem" position="60% 30%" />
+      <div class="stack">
         <span class="label">Our story</span>
         <h2>The story behind <em>our name.</em></h2>
-      </div>
-      <div class="body">
         <p class="lede">The name came to Pastor Umesh during the lockdown, while he was studying how Jesus fed the hungry crowds who had followed Him.</p>
         <p class="soft">They had come a long way, and Jesus would not send them home empty, without strength for the road. He took a few loaves, gave thanks and fed thousands. But the bread He gave pointed to something greater: He was giving Himself. “I am the living bread which came down from heaven.”</p>
         <p class="soft">There was more than enough. Twelve baskets were left over, carried by His disciples to share with others. That is still the story: Jesus is the bread that keeps us strong for the whole journey, and there is always more to share.</p>
@@ -66,7 +67,8 @@ const vision = [
     </div>
   </section>
 
-  <section class="band" id="city">
+  <section class="band photo-band" id="city">
+    <Photo name="church-family" alt="The House of Living Bread church family together after a Sunday service" sizes="(max-width: 52rem) 170vw, 100vw" />
     <div class="wrap">
       <span class="label">Our heart for the city</span>
       <h2>Vancouver is <em>for Jesus.</em></h2>
@@ -92,11 +94,26 @@ const vision = [
     </div>
   </section>
 
+  <section class="band film-band">
+    <div class="wrap">
+      <div class="film-copy">
+        <span class="label">In their own words</span>
+        <h2>Hear their <em>heart.</em></h2>
+        <p class="lede">One minute with Umesh and Sweta on why they came to Canada and the church they are building here.</p>
+      </div>
+      <Film />
+    </div>
+  </section>
+
   <section class="section tint" id="beliefs">
     <div class="wrap stack-lg">
-      <div class="stack">
-        <span class="label">What we believe</span>
-        <h2>What's <em>on the table.</em></h2>
+      <div class="pair">
+        <div class="stack">
+          <span class="label">What we believe</span>
+          <h2>What's <em>on the table.</em></h2>
+          <p class="lede">The Bible is open at every gathering. Here is what we hold on to.</p>
+        </div>
+        <Photo class="wide-photo" name="listening" alt="A woman listening to the teaching with her notes on her lap" sizes="(max-width: 56rem) 90vw, 36rem" position="50% 22%" />
       </div>
       <ul class="plain">
         <li><h3>Jesus is the living bread.</h3><p>Jesus Christ is the Son of God. He died for our sins, rose again, and gives eternal life to all who come to Him.</p></li>

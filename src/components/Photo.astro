@@ -1,0 +1,12 @@
+---
+// A church photo in the right size for the visitor's screen. Photos are made by `npm run photos` (see README).
+// `sizes` says how wide the photo is shown; `position` keeps faces in view when the shape is cropped.
+import photos from '../data/photos.json';
+const { name, alt, sizes = '100vw', position, priority = false, class: cls } = Astro.props;
+const p = photos[name];
+if (!p) throw new Error(`No photo called "${name}". Run "npm run photos" after adding it to photos-source/site.`);
+---
+<picture class={cls}>
+  <source type="image/avif" srcset={p.sizes.map((w) => `/photos/${name}-${w}.avif ${w}w`).join(', ')} sizes={sizes} />
+  <img src={`/photos/${name}.jpg`} alt={alt} width={p.width} height={p.height} loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : undefined} decoding="async" style={position && `object-position:${position}`} />
+</picture>

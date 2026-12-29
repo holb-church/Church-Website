@@ -22,6 +22,17 @@ Edit the value, save, and the whole site updates.
 
 Page wording lives in `src/pages/` (one file per page). Colours and fonts are at the top of `src/styles/global.css`.
 
+## Photos and the welcome video
+
+The photos are real pictures from Sundays, gently evened in tone. The edited originals are in `photos-source/site/`.
+To add or replace one, save the edited JPG there (about 2000 px on the long side), run `npm run photos`, and use its
+file name in a page: `<Photo name="warm-welcome" alt="Say what is happening" />`. If someone asks to be taken down,
+delete their photo there, swap the name in the pages, and run it again. Avoid close-ups of children and of people deep in prayer.
+Do not use AI-made or stock pictures on these pages.
+
+The pastors' welcome video is `public/video/welcome.mp4`, with its captions in `welcome.vtt` and its cover picture in
+`photos-source/site/pastors-video.jpg`. It shows on the home page and on About (`src/components/Film.astro`).
+
 ## Replacing the logo
 
 Put the new square logo (mark on its navy background) at `scripts/logo-source.png` and run `npm run assets`.

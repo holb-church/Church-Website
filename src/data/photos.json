@@ -1,0 +1,171 @@
+{
+  "cajon": {
+    "width": 1317,
+    "height": 1800,
+    "sizes": [
+      560,
+      960,
+      1317
+    ]
+  },
+  "church-family": {
+    "width": 2800,
+    "height": 1109,
+    "sizes": [
+      560,
+      960,
+      1500,
+      2200
+    ]
+  },
+  "conversation": {
+    "width": 1753,
+    "height": 1800,
+    "sizes": [
+      560,
+      960,
+      1500,
+      1753
+    ]
+  },
+  "friendly-face": {
+    "width": 1534,
+    "height": 1800,
+    "sizes": [
+      560,
+      960,
+      1500
+    ]
+  },
+  "friends-smiling": {
+    "width": 1646,
+    "height": 1800,
+    "sizes": [
+      560,
+      960,
+      1500
+    ]
+  },
+  "greeting-hug": {
+    "width": 1974,
+    "height": 2000,
+    "sizes": [
+      560,
+      960,
+      1500,
+      1974
+    ]
+  },
+  "handshake": {
+    "width": 1800,
+    "height": 1636,
+    "sizes": [
+      560,
+      960,
+      1500,
+      1800
+    ]
+  },
+  "keys": {
+    "width": 1607,
+    "height": 1800,
+    "sizes": [
+      560,
+      960,
+      1500
+    ]
+  },
+  "laughing-together": {
+    "width": 2093,
+    "height": 2400,
+    "sizes": [
+      560,
+      960,
+      1500,
+      2093
+    ]
+  },
+  "listening": {
+    "width": 1421,
+    "height": 1800,
+    "sizes": [
+      560,
+      960,
+      1421
+    ]
+  },
+  "pastors-video": {
+    "width": 1280,
+    "height": 692,
+    "sizes": [
+      560,
+      960,
+      1280
+    ]
+  },
+  "peace-and-smiles": {
+    "width": 1800,
+    "height": 1680,
+    "sizes": [
+      560,
+      960,
+      1500,
+      1800
+    ]
+  },
+  "preaching": {
+    "width": 1785,
+    "height": 2000,
+    "sizes": [
+      560,
+      960,
+      1500,
+      1785
+    ]
+  },
+  "sound-desk": {
+    "width": 1534,
+    "height": 1800,
+    "sizes": [
+      560,
+      960,
+      1500
+    ]
+  },
+  "teaching": {
+    "width": 1630,
+    "height": 2000,
+    "sizes": [
+      560,
+      960,
+      1500
+    ]
+  },
+  "two-friends": {
+    "width": 1514,
+    "height": 1600,
+    "sizes": [
+      560,
+      960,
+      1500
+    ]
+  },
+  "warm-welcome": {
+    "width": 1579,
+    "height": 2000,
+    "sizes": [
+      560,
+      960,
+      1500
+    ]
+  },
+  "worship": {
+    "width": 1664,
+    "height": 1800,
+    "sizes": [
+      560,
+      960,
+      1500
+    ]
+  }
+}

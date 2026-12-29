@@ -43,7 +43,7 @@ const schema = {
       slogan: site.tagline,
       url: `${site.url}/`,
       logo: new URL('/icon-512.png', Astro.site).href,
-      image: [ogImage, new URL('/photo-table.jpg', Astro.site).href],
+      image: [ogImage, new URL('/photos/church-family.jpg', Astro.site).href],
       ...(site.phone ? { telephone: '+1-' + site.phone } : {}),
       email: site.email,
       founder: [{ '@type': 'Person', name: 'Umesh Koli' }, { '@type': 'Person', name: 'Sweta Koli' }],

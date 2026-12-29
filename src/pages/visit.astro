@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
 import Form from '../components/Form.astro';
 import Find from '../components/Find.astro';
 import { site, fullAddress } from '../site.config.mjs';
@@ -26,12 +27,15 @@ const faqSchema = {
 ---
 <Base title="Plan a Visit: Sundays on Fraser Street" description={`Visiting ${site.fullName} (${site.shortName})? Sunday service is at 10 a.m. at ${site.address.street} in ${site.area}. Directions, parking, transit and what to expect.`}>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-  <section class="opener">
+  <section class="opener opener-photo">
     <div class="wrap">
-      <span class="label">Plan a visit</span>
-      <h1>Your first Sunday, <em>no surprises.</em></h1>
-      <p class="lede">Walking into a new church takes some courage. Here is what to expect, and you will find friendly people ready to welcome you from the moment you arrive.</p>
-      <div class="actions"><a class="btn" href="#save-seat">Plan your visit</a></div>
+      <div class="copy">
+        <span class="label">Plan a visit</span>
+        <h1>Your first Sunday, <em>no surprises.</em></h1>
+        <p class="lede">Walking into a new church takes some courage. Here is what to expect, and you will find friendly people ready to welcome you from the moment you arrive.</p>
+        <div class="actions"><a class="btn" href="#save-seat">Plan your visit</a></div>
+      </div>
+      <Photo name="greeting-hug" alt="Two people greeting each other with a hug while others smile around them" sizes="(max-width: 56rem) 100vw, 44vw" position="50% 20%" priority />
     </div>
   </section>
 
@@ -59,6 +63,7 @@ const faqSchema = {
         <span class="label">Good to know</span>
         <h2>Before <em>you come.</em></h2>
         <p class="soft">Something we haven't covered? <a class="inline" href="/contact">Ask us</a> and a real person will answer.</p>
+        <Photo class="tall faq-photo" name="warm-welcome" alt="Two women hug while a friend smiles beside them" sizes="(max-width: 56rem) 90vw, 34rem" position="50% 30%" />
       </div>
       <div class="faq">
         {faqs.map((f, i) => (

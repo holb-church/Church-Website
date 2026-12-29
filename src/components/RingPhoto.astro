@@ -1,0 +1,22 @@
+---
+// A circle photo seated inside the table from the logo: twelve seats around it, one gold seat for the guest.
+import Photo from './Photo.astro';
+const { name, alt, position, priority = false, tag = false } = Astro.props;
+const seats = Array.from({ length: 12 }, (_, i) => {
+  const a = ((-90 + i * 30) * Math.PI) / 180;
+  return { i, x: (292 * Math.cos(a)).toFixed(1), y: (292 * Math.sin(a)).toFixed(1), yours: i === 1 };
+});
+---
+<div class="ring-photo">
+  <Photo name={name} alt={alt} position={position} priority={priority} sizes="(max-width: 56rem) 80vw, 34rem" />
+  <svg class="table" viewBox="-320 -320 640 640" aria-hidden="true">
+    <circle class="top" r="258" />
+    {seats.map((s) => (
+      <g class="set" style={`--i:${s.i}`}>
+        {s.yours && <circle class="halo" cx={s.x} cy={s.y} r="17" />}
+        <circle class:list={['seat', { yours: s.yours }]} cx={s.x} cy={s.y} r="17" />
+      </g>
+    ))}
+    {tag && <g class="set" style="--i:13"><line class="lead" x1="160" y1="-262" x2="188" y2="-286" /><text class="tag" x="196" y="-284">Your seat</text></g>}
+  </svg>
+</div>
