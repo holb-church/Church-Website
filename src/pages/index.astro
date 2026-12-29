@@ -7,6 +7,9 @@ const s = site.services[0];
 const dayIndex = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].indexOf(s.day);
 const today = vancouverToday();
 const special = site.specialServices.filter((e) => e.date >= today);
+// Special services the hero box may show instead of Sunday, until the moment they end (public/site.js picks the soonest).
+const nextSpecials = site.specialServices.filter((e) => (e.endDate ?? e.date) >= today)
+  .map((e) => ({ name: e.name, date: e.date, time: e.time, start: `${e.date}T${e.start}`, end: `${e.endDate ?? e.date}T${e.end}` }));
 const longDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
 const g = site.gatherings;
 ---
@@ -28,9 +31,10 @@ const g = site.gatherings;
           <a class="btn btn-line" href="/teachings">Watch a teaching</a>
         </div>
       </div>
-      <div class="next" data-next data-day={dayIndex} data-end={Math.ceil(parseInt(s.end) + 0.5)} data-time="10 a.m.">
+      <div class="next" data-next data-day={dayIndex} data-end={Math.ceil(parseInt(s.end) + 0.5)} data-start={s.start} data-time="10 a.m." data-specials={JSON.stringify(nextSpecials)}>
         <span class="label" data-next-label>Next Sunday</span>
-        <strong>Every Sunday, 10 a.m.</strong>
+        <strong data-next-title>Every Sunday, 10 a.m.</strong>
+        <span class="next-when" data-next-when hidden></span>
         <span class="next-away" data-away></span>
         <span class="next-place">{site.address.street}, {site.address.city}</span>
       </div>
