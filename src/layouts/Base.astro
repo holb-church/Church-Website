@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { site, fullAddress, mapsLink, telLink } from '../site.config.mjs';
+import { site, fullAddress, mapsLink, telLink, vancouverToday } from '../site.config.mjs';
 import Socials from '../components/Socials.astro';
 
 const { title, description = site.tagline, noindex = false, overHero = false } = Astro.props;
@@ -85,10 +85,11 @@ const schema = {
   ],
 };
 // Upcoming special services (Christmas and so on) as events Google can show in search.
-const today = new Date().toISOString().slice(0, 10);
+// BC stays on daylight time all year since 2026, so Vancouver is always UTC-7.
+const today = vancouverToday();
 const events = site.specialServices.filter((e) => e.date >= today).map((e) => ({
   '@context': 'https://schema.org', '@type': 'Event', name: `${e.name} at ${site.fullName}`,
-  startDate: `${e.date}T${e.start}:00-08:00`, endDate: `${e.date}T${e.end}:00-08:00`,
+  startDate: `${e.date}T${e.start}:00-07:00`, endDate: `${e.endDate ?? e.date}T${e.end}:00-07:00`,
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', eventStatus: 'https://schema.org/EventScheduled',
   description: e.blurb, isAccessibleForFree: true,
   location: { '@type': 'Place', name: site.fullName, address },

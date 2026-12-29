@@ -15,7 +15,7 @@ Edit the value, save, and the whole site updates.
 | Show the pastor on the About page | `pastor` |
 | Change Sunday times or the coffee and fellowship lines | `services` and `sundayFlow` |
 | Change Last Friday Prayer or house group details | `gatherings` |
-| Add a Christmas or other special service (shows on the home page until the day after) | `specialServices` |
+| Add a Christmas, New Year or other special service (shows on the home page until the day after) | `specialServices` |
 | Show a church phone number | `phone` |
 | Add Facebook, Threads or X icons | `social` |
 | Set the real web address | `url` |
