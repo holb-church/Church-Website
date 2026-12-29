@@ -24,7 +24,7 @@ Page wording lives in `src/pages/` (one file per page). Colours and fonts are at
 
 ## Photos and the welcome video
 
-The photos are real pictures from Sundays, gently evened in tone. The edited originals are in `photos-source/site/`.
+The photos are real pictures from Sundays, gently evened in tone; the group picture is in monochrome because it was taken in low light. The edited originals are in `photos-source/site/`.
 To add or replace one, save the edited JPG there (about 2000 px on the long side), run `npm run photos`, and use its
 file name in a page: `<Photo name="warm-welcome" alt="Say what is happening" />`. If someone asks to be taken down,
 delete their photo there, swap the name in the pages, and run it again. Avoid close-ups of children and of people deep in prayer.
