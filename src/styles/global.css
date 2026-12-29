@@ -376,6 +376,8 @@ h1, h2, h3 { font-weight: 500; }
 /* Next Sunday: countdown on its own line, address below */
 .next .next-away { font-family: var(--display); font-style: italic; font-size: 1.15rem; color: var(--gold); }
 .next .next-place { font-size: .92rem; color: rgba(255,253,249,.8); }
+.next .next-when { font-size: 1rem; text-wrap: balance; }
+.next [hidden] { display: none; }
 
 /* Vision pathway: links line up along the bottom */
 .path > div .arrow { margin-top: auto; }

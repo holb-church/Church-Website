@@ -15,26 +15,45 @@
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) { menu.hidden = true; document.body.classList.remove('menu-open'); } });
 })();
 
-// "Next table": works out the coming Sunday in Vancouver time, so the date is always right without anyone updating it.
+// "Next Sunday" box in the hero: works out the coming Sunday in Vancouver time, so the date is always right without
+// anyone updating it. When a special service comes first, the box shows that one until it ends, then goes back to Sunday.
 (function () {
   var el = document.querySelector('[data-next]');
   if (!el) return;
   try {
     var parts = {};
-    new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', hourCycle: 'h23', weekday: 'short' })
+    new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short' })
       .formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
     var dow = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.weekday);
     var target = Number(el.dataset.day), endHour = Number(el.dataset.end);
     var days = (target - dow + 7) % 7;
     if (days === 0 && Number(parts.hour) >= endHour) days = 7;
-    var d = new Date(Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day) + days));
-    var date = d.toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
-    var away = days === 0 ? 'See you today.' : days === 1 ? 'See you tomorrow.' : 'See you in ' + days + ' days.';
+    var today = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+    var d = new Date(today + days * 864e5);
+    var longDate = function (x) { return x.toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }); };
+    var awayText = function (n) { return n === 0 ? 'See you today.' : n === 1 ? 'See you tomorrow.' : 'See you in ' + n + ' days.'; };
+
+    // Times are compared as text, e.g. "2026-12-31T23:00", all in Vancouver time.
+    var now = new Date(today).toISOString().slice(0, 10) + 'T' + parts.hour + ':' + parts.minute;
+    var sunday = d.toISOString().slice(0, 10) + 'T' + el.dataset.start;
+    var special = JSON.parse(el.dataset.specials || '[]')
+      .filter(function (e) { return now < e.end && e.start <= sunday; })
+      .sort(function (a, b) { return a.start < b.start ? -1 : 1; })[0];
+    if (special) {
+      var day = new Date(special.date + 'T00:00:00Z');
+      var when = el.querySelector('[data-next-when]');
+      el.querySelector('[data-next-label]').textContent = 'Next service';
+      el.querySelector('[data-next-title]').textContent = special.name;
+      when.textContent = longDate(day) + ', ' + special.time;
+      when.hidden = false;
+      el.querySelector('[data-away]').textContent = now >= special.start ? 'Happening now.' : awayText(Math.round((day - today) / 864e5));
+      return;
+    }
     // The first Sunday of each month is Family Sunday.
     var label = el.querySelector('[data-next-label]');
     if (label && d.getUTCDate() <= 7) label.textContent = 'Next Sunday · Family Sunday';
-    el.querySelector('strong').textContent = date + ', ' + el.dataset.time;
-    el.querySelector('[data-away]').textContent = away;
+    el.querySelector('strong').textContent = longDate(d) + ', ' + el.dataset.time;
+    el.querySelector('[data-away]').textContent = awayText(days);
   } catch (e) {}
 })();
 
