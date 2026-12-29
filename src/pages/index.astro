@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Find from '../components/Find.astro';
 import Watch from '../components/Watch.astro';
+import Photo from '../components/Photo.astro';
+import RingPhoto from '../components/RingPhoto.astro';
+import Film from '../components/Film.astro';
 import { site, vancouverToday } from '../site.config.mjs';
 const s = site.services[0];
 const dayIndex = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].indexOf(s.day);
@@ -14,13 +17,8 @@ const longDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', {
 const g = site.gatherings;
 ---
 <Base overHero description={`${site.fullName} (${site.shortName}) is a church on Fraser Street in ${site.area}. Join us Sundays at 10 a.m. at ${site.address.street}. Everyone is welcome.`}>
-  <Fragment slot="head"><link rel="preload" as="image" href="/photo-table.jpg" media="(min-width: 52.01rem)" /></Fragment>
-
   <section class="hero">
-    <picture>
-      <source media="(max-width: 52rem)" srcset="/photo-table-tall.jpg" />
-      <img src="/photo-table.jpg" alt="A church family laughing together around a long table as a loaf of bread is passed across it" width="2400" height="1340" fetchpriority="high" />
-    </picture>
+    <Photo name="laughing-together" alt="Pastor Umesh laughing with two friends after a Sunday service" sizes="(max-width: 52rem) 100vw, 64vw" priority />
     <div class="wrap">
       <div class="hero-copy">
         <h1 class="hero-name">{site.fullName} <span>{site.area}, BC</span></h1>
@@ -41,24 +39,22 @@ const g = site.gatherings;
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap offset">
-      <div class="head">
+  <section class="split">
+    <div class="split-text">
+      <div class="stack">
         <span class="label">Sunday gatherings</span>
         <h2>Sundays at <em>10 a.m.</em></h2>
-      </div>
-      <div class="body">
         <p class="lede">Every Sunday we gather to worship, open the Bible, pray for one another and make room for the Holy Spirit. Everyone is welcome.</p>
-        <dl class="facts">
-          <div><dt>Service</dt><dd>{s.label}</dd></div>
-          <div><dt>Before</dt><dd>Coffee starts at 9:30 a.m. Come early and say hello.</dd></div>
-          <div><dt>After</dt><dd>Stay for fellowship. The pastors are always around to pray with you.</dd></div>
-          <div><dt>Monthly</dt><dd>{g.familySunday.when} is {g.familySunday.name}. Bring the whole family.</dd></div>
-          <div><dt>Place</dt><dd>{site.address.street}, {site.address.city}</dd></div>
-        </dl>
-        <a class="btn btn-line" href="/visit">What to expect</a>
       </div>
+      <dl class="facts">
+        <div><dt>Before</dt><dd>Coffee starts at 9:30 a.m. Come early and say hello.</dd></div>
+        <div><dt>After</dt><dd>Stay for fellowship. The pastors are always around to pray with you.</dd></div>
+        <div><dt>Monthly</dt><dd>{g.familySunday.when} is {g.familySunday.name}. Bring the whole family.</dd></div>
+        <div><dt>Place</dt><dd>{site.address.street}, {site.address.city}</dd></div>
+      </dl>
+      <a class="btn btn-line" href="/visit">What to expect</a>
     </div>
+    <Photo class="split-photo" name="warm-welcome" alt="Two women hug while a friend smiles beside them" sizes="(max-width: 56rem) 100vw, 50vw" position="50% 30%" />
   </section>
 
   {special.map((e) => (
@@ -95,25 +91,27 @@ const g = site.gatherings;
     </section>
   ))}
 
-  <section class="band">
+  <section class="band film-band" id="welcome">
     <div class="wrap">
-      <span class="label">Our heart for the city</span>
-      <h2>Vancouver is <em>for Jesus.</em></h2>
-      <p class="lede">We pray to see His love reach homes, heal families and restore generations across this city, carried by a church that brings His presence into everyday life.</p>
-      <a class="btn btn-line" href="/about#city">Our heart for Vancouver</a>
+      <div class="film-copy">
+        <span class="label">A word from our pastors</span>
+        <h2>Meet Umesh <em>&amp; Sweta.</em></h2>
+        <p class="lede">Umesh and Sweta founded House of Living Bread with one desire: to see people encounter Jesus, feast on His life, and become everything God has called them to be.</p>
+        <a class="arrow" href="/about#pastors">Read their story</a>
+      </div>
+      <Film />
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap offset">
-      <div class="head">
+    <div class="wrap pair">
+      <RingPhoto name="two-friends" alt="Two women laughing together after the service" position="60% 20%" />
+      <div class="stack">
         <span class="label">You are welcome</span>
         <h2>New to <em>the house?</em></h2>
-      </div>
-      <div class="body">
         <p class="lede">Whether you are new to Vancouver, new to faith, or simply curious, we would love to meet you.</p>
         <p class="soft">The service starts at 10 a.m. and ends by 11:30 a.m. Kids have their own ministry, and you are welcome to come exactly as you are.</p>
-        <div class="actions"><a class="btn" href="/visit">Plan your visit</a><a class="arrow" href="/visit">Your first Sunday</a></div>
+        <div class="actions"><a class="btn" href="/visit">Plan your visit</a><a class="arrow" href="/visit#directions">How to find us</a></div>
       </div>
     </div>
   </section>
@@ -124,23 +122,36 @@ const g = site.gatherings;
         <span class="label">Our vision</span>
         <h2>Revealing Jesus.<br />Transforming lives.<br /><em>Restoring hearts.</em></h2>
       </div>
-      <div class="path">
+      <div class="cards">
         <div>
-          <h3><em>Encounter</em> Jesus.</h3>
+          <Photo name="worship" alt="Two people worshipping, one with a hand raised" sizes="(max-width: 56rem) 90vw, 26rem" position="40% 30%" />
+          <h3>Encounter Jesus.</h3>
           <p>The gospel is not a religious program. It is Jesus Himself: His love, His grace and the work He finished for you.</p>
           <a class="arrow" href="/visit">Come on Sunday</a>
         </div>
         <div>
-          <h3><em>Belong</em> to a family.</h3>
+          <Photo name="peace-and-smiles" alt="Two women smiling with Pastor Umesh, one of them making peace signs" sizes="(max-width: 56rem) 90vw, 30rem" position="58% 20%" />
+          <h3>Belong to a family.</h3>
           <p>Church is more than a meeting. It is a household where you are known, loved and never a stranger, with friends to walk alongside you.</p>
           <a class="arrow" href="/about#vision">Our vision</a>
         </div>
         <div>
-          <h3><em>Grow</em> in His life.</h3>
+          <Photo name="teaching" alt="Pastor Umesh teaching from Romans 10 on a Sunday morning" sizes="(max-width: 56rem) 90vw, 26rem" position="50% 15%" />
+          <h3>Grow in His life.</h3>
           <p>As the Word renews our minds, faith wakes up and lives change. We grow into who God already says we are.</p>
           <a class="arrow" href="/teachings">Teachings</a>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="band photo-band">
+    <Photo name="church-family" alt="The House of Living Bread church family together after a Sunday service" sizes="(max-width: 52rem) 170vw, 100vw" />
+    <div class="wrap">
+      <span class="label">Our heart for the city</span>
+      <h2>Vancouver is <em>for Jesus.</em></h2>
+      <p class="lede">We pray to see His love reach homes, heal families and restore generations across this city, carried by a church that brings His presence into everyday life.</p>
+      <a class="btn btn-line" href="/about#city">Our heart for Vancouver</a>
     </div>
   </section>
 
@@ -156,20 +167,23 @@ const g = site.gatherings;
           <a class="btn btn-line" href="/get-involved">Get involved</a>
         </div>
       </div>
-      <div class="gather-list">
+      <div class="cards">
         <div>
+          <Photo name="keys" alt="A woman singing at the keyboard" sizes="(max-width: 56rem) 90vw, 26rem" position="50% 12%" />
           <span class="when">{g.prayer.when}, {g.prayer.time}</span>
           <h3>{g.prayer.name}</h3>
           <p>An evening of worship and prayer for our families and our city.</p>
           <a class="arrow" href="/get-involved#prayer">Learn more</a>
         </div>
         <div>
+          <Photo name="friends-smiling" alt="Three friends joking together between rows of chairs" sizes="(max-width: 56rem) 90vw, 26rem" position="50% 30%" />
           <span class="when">{g.houseGroups.when}</span>
           <h3>{g.houseGroups.name}</h3>
           <p>Small groups that meet in homes to eat, pray and read the Bible together.</p>
           <a class="arrow" href="/get-involved#house-groups">Join a group</a>
         </div>
         <div>
+          <Photo name="sound-desk" alt="A man serving at the sound desk" sizes="(max-width: 56rem) 90vw, 26rem" position="50% 12%" />
           <span class="when">Whenever you are ready</span>
           <h3>Volunteer with us</h3>
           <p>Welcome guests, run the sound, help with kids, set up on Sunday. Many hands make the house a home.</p>
@@ -179,7 +193,7 @@ const g = site.gatherings;
     </div>
   </section>
 
-  <section class="section">
+  <section class="section tint">
     <div class="wrap offset">
       <div class="head">
         <span class="label">Latest teaching</span>
@@ -190,21 +204,6 @@ const g = site.gatherings;
         <a class="btn btn-line" href="/teachings">All teachings</a>
       </div>
       <div class="wide"><Watch /></div>
-    </div>
-  </section>
-
-  <section class="section tint">
-    <div class="wrap pastors">
-      <figure>
-        <img src="/pastors.jpg" alt="Pastors Umesh and Sweta Koli" width="900" height="1125" />
-        <figcaption>Pastors Umesh &amp; Sweta Koli, founders and lead pastors</figcaption>
-      </figure>
-      <div class="stack">
-        <span class="label">Our pastors</span>
-        <h2>Meet Umesh <em>&amp; Sweta.</em></h2>
-        <p class="lede">Umesh and Sweta founded House of Living Bread with one desire: to see people encounter Jesus, feast on His life, and become everything God has called them to be.</p>
-        <a class="arrow" href="/about#pastors">Read their story</a>
-      </div>
     </div>
   </section>
 

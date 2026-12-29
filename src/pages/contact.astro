@@ -1,14 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
 import Form from '../components/Form.astro';
 import { site, fullAddress, mapsLink, telLink } from '../site.config.mjs';
 ---
 <Base title="Contact" description={`Contact ${site.fullName} (${site.shortName}) at ${fullAddress}: call ${site.phone}, email ${site.email}, or send a question or prayer request.`}>
-  <section class="opener">
+  <section class="opener opener-photo">
     <div class="wrap">
-      <span class="label">Contact</span>
-      <h1>Pull up <em>a chair.</em></h1>
-      <p class="lede">A question, a prayer request, or just hello. Write to us and a real person from the church will write back.</p>
+      <div class="copy">
+        <span class="label">Contact</span>
+        <h1>Pull up <em>a chair.</em></h1>
+        <p class="lede">A question, a prayer request, or just hello. Write to us and a real person from the church will write back.</p>
+      </div>
+      <Photo name="friends-smiling" alt="Three friends joking together between rows of chairs" sizes="(max-width: 56rem) 100vw, 44vw" position="60% 25%" priority />
     </div>
   </section>
   <section class="section flush-top">

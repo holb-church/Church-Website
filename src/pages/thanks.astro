@@ -1,13 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
 ---
 <Base title="Thank you" description="Your message has been sent." noindex>
-  <section class="opener">
+  <section class="opener opener-photo">
     <div class="wrap">
-      <span class="label">Message sent</span>
-      <h1>Got it. <em>Thank you.</em></h1>
-      <p class="lede">Your message is with us, and someone from the church will be in touch soon.</p>
-      <div class="actions"><a class="btn" href="/">Back to home</a></div>
+      <div class="copy">
+        <span class="label">Message sent</span>
+        <h1>Got it. <em>Thank you.</em></h1>
+        <p class="lede">Your message is with us, and someone from the church will be in touch soon.</p>
+        <div class="actions"><a class="btn" href="/">Back to home</a></div>
+      </div>
+      <Photo name="two-friends" alt="Two women laughing together after the service" sizes="(max-width: 56rem) 100vw, 44vw" position="60% 20%" priority />
     </div>
   </section>
 </Base>
