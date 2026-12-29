@@ -9,6 +9,15 @@
       2200
     ]
   },
+  "communion-tray": {
+    "width": 1206,
+    "height": 1272,
+    "sizes": [
+      560,
+      960,
+      1206
+    ]
+  },
   "conversation": {
     "width": 1753,
     "height": 1800,
