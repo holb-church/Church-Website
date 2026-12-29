@@ -19,6 +19,15 @@
       1753
     ]
   },
+  "filming": {
+    "width": 1350,
+    "height": 1800,
+    "sizes": [
+      560,
+      960,
+      1350
+    ]
+  },
   "friendly-face": {
     "width": 1534,
     "height": 1800,
@@ -132,15 +141,6 @@
       960,
       1500,
       1800
-    ]
-  },
-  "sound-desk": {
-    "width": 1534,
-    "height": 1800,
-    "sizes": [
-      560,
-      960,
-      1500
     ]
   },
   "teaching": {
