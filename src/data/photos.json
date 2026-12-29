@@ -1,16 +1,7 @@
 {
-  "cajon": {
-    "width": 1317,
-    "height": 1800,
-    "sizes": [
-      560,
-      960,
-      1317
-    ]
-  },
   "church-family": {
-    "width": 2800,
-    "height": 1109,
+    "width": 2400,
+    "height": 950,
     "sizes": [
       560,
       960,
@@ -28,17 +19,17 @@
       1753
     ]
   },
-  "friendly-face": {
-    "width": 1534,
+  "filming": {
+    "width": 1350,
     "height": 1800,
     "sizes": [
       560,
       960,
-      1500
+      1350
     ]
   },
-  "friends-smiling": {
-    "width": 1646,
+  "friendly-face": {
+    "width": 1534,
     "height": 1800,
     "sizes": [
       560,
@@ -113,6 +104,15 @@
       1800
     ]
   },
+  "praying-together": {
+    "width": 1626,
+    "height": 1800,
+    "sizes": [
+      560,
+      960,
+      1500
+    ]
+  },
   "preaching": {
     "width": 1785,
     "height": 2000,
@@ -123,13 +123,24 @@
       1785
     ]
   },
-  "sound-desk": {
-    "width": 1534,
-    "height": 1800,
+  "sharing": {
+    "width": 1800,
+    "height": 1728,
     "sizes": [
       560,
       960,
-      1500
+      1500,
+      1800
+    ]
+  },
+  "sitting-and-talking": {
+    "width": 1800,
+    "height": 1536,
+    "sizes": [
+      560,
+      960,
+      1500,
+      1800
     ]
   },
   "teaching": {
