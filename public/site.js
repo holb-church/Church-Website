@@ -44,7 +44,8 @@
       var when = el.querySelector('[data-next-when]');
       el.querySelector('[data-next-label]').textContent = 'Next service';
       el.querySelector('[data-next-title]').textContent = special.name;
-      when.textContent = longDate(day) + ', ' + special.time;
+      // On small screens the line may only break between the date and the time.
+      when.textContent = longDate(day).replace(/ (\d+)$/, '\u00a0$1') + ', ' + special.time.replace(/ /g, '\u00a0');
       when.hidden = false;
       el.querySelector('[data-away]').textContent = now >= special.start ? 'Happening now.' : awayText(Math.round((day - today) / 864e5));
       return;
