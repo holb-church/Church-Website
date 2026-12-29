@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Find from '../components/Find.astro';
 import Watch from '../components/Watch.astro';
-import { site } from '../site.config.mjs';
+import { site, vancouverToday } from '../site.config.mjs';
 const s = site.services[0];
 const dayIndex = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].indexOf(s.day);
-const today = new Date().toISOString().slice(0, 10);
+const today = vancouverToday();
 const special = site.specialServices.filter((e) => e.date >= today);
 const longDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
 const g = site.gatherings;
@@ -58,25 +58,35 @@ const g = site.gatherings;
   </section>
 
   {special.map((e) => (
-    <section class="special" data-until={e.date}>
+    <section class:list={['special', e.mark]} data-until={e.date}>
       <div class="wrap">
-        <svg class="special-mark" viewBox="0 0 120 120" aria-hidden="true">
-          <circle cx="60" cy="60" r="56" />
-          <path d="M57 58 L40 100 L48 95 L51 104 L64 61 Z" />
-          <path d="M63 58 L80 100 L72 95 L69 104 L56 61 Z" />
-          <path d="M60 52 C 44 28, 14 30, 16 48 C 18 64, 44 64, 60 52 Z" />
-          <path d="M60 52 C 76 28, 106 30, 104 48 C 102 64, 76 64, 60 52 Z" />
-          <path class="fold" d="M55 50 C 44 43, 30 41, 25 47" />
-          <path class="fold" d="M65 50 C 76 43, 90 41, 95 47" />
-          <rect class="dot" x="52" y="45" width="16" height="16" rx="5" />
-        </svg>
+        {e.mark === 'door' ? (
+          <svg class="special-mark" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="56" />
+            <path class="light" d="M50 88 L76 88 L92 103 A56 56 0 0 1 34 109.5 Z" />
+            <rect class="glow" x="50" y="30" width="26" height="58" />
+            <path class="leaf" d="M50 30 L33 23 L33 98 L50 88 Z" />
+            <circle class="knob" cx="37.5" cy="61" r="2" />
+          </svg>
+        ) : (
+          <svg class="special-mark" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="56" />
+            <path d="M57 58 L40 100 L48 95 L51 104 L64 61 Z" />
+            <path d="M63 58 L80 100 L72 95 L69 104 L56 61 Z" />
+            <path d="M60 52 C 44 28, 14 30, 16 48 C 18 64, 44 64, 60 52 Z" />
+            <path d="M60 52 C 76 28, 106 30, 104 48 C 102 64, 76 64, 60 52 Z" />
+            <path class="fold" d="M55 50 C 44 43, 30 41, 25 47" />
+            <path class="fold" d="M65 50 C 76 43, 90 41, 95 47" />
+            <rect class="dot" x="52" y="45" width="16" height="16" rx="5" />
+          </svg>
+        )}
         <div class="stack">
-          <span class="label">Celebrate with us</span>
+          <span class="label">{e.label ?? 'Celebrate with us'}</span>
           <h2>{e.name}</h2>
           <p class="when">{longDate(e.date)}, {e.time}{e.coffee && ` (coffee from ${e.coffee})`} · {site.address.street}</p>
           <p class="soft">{e.blurb}</p>
         </div>
-        <a class="btn" href={e.rsvp || '/visit#save-seat'}>{e.rsvp ? 'RSVP' : 'Plan your visit'}</a>
+        <a class="btn" href={e.rsvp || '/visit#directions'}>{e.rsvp ? 'RSVP' : 'How to find us'}</a>
       </div>
     </section>
   ))}

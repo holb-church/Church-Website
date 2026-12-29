@@ -4,12 +4,12 @@
 // Details (date, times) come from the Christmas entry in specialServices in src/site.config.mjs.
 import Base from '../layouts/Base.astro';
 import Form from '../components/Form.astro';
-import { site, fullAddress, mapsLink } from '../site.config.mjs';
+import { site, vancouverToday, fullAddress, mapsLink } from '../site.config.mjs';
 const sheetUrl = site.rsvpSheetUrl;
 
 const e = site.specialServices.find((s) => s.rsvp === '/rsvp');
 const longDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
-const past = !e || e.date < new Date().toISOString().slice(0, 10);
+const past = !e || e.date < vancouverToday();
 ---
 <Base title="RSVP for Christmas Day" description={`Join ${site.fullName} on Christmas Day${e ? `, ${longDate(e.date)}` : ''}: coffee from ${e?.coffee ?? '9:30 a.m.'}, service at ${e?.time ?? '10 a.m.'}, then lunch together at ${site.address.street}, Vancouver. Let us know you're coming.`}>
   <section class="opener xmas-opener">

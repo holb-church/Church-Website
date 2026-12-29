@@ -392,6 +392,13 @@ h1, h2, h3 { font-weight: 500; }
 .special-mark .fold { fill: none; stroke: #fff; stroke-opacity: .7; stroke-width: 1.5; stroke-linecap: round; }
 .special-mark .dot { fill: var(--festive); stroke: none; }
 @media (max-width: 52rem) { .special .wrap { grid-template-columns: 1fr; } .special-mark { width: 4rem; } }
+/* Crossover band (New Year's Eve): an open door with light coming through */
+.special.door { background: linear-gradient(180deg, #faf3e2 0%, var(--paper) 100%); }
+.special.door .label { color: var(--gold-ink); }
+.door .special-mark .light { fill-opacity: .35; }
+.door .special-mark .glow { fill: var(--gold); }
+.door .special-mark .leaf { fill: var(--navy); fill-opacity: 1; }
+.door .special-mark .knob { fill: var(--gold); stroke: none; }
 
 /* ── Teachings: twelve baskets carousel and the full list ─────────── */
 .carousel { display: flex; flex-direction: column; gap: 1.6rem; }

@@ -75,8 +75,11 @@ export const site = {
 
   // Special services. Each one shows on the home page until the day after it, then hides itself.
   specialServices: [
-    // `rsvp` adds an RSVP button on the home page.
+    // `rsvp` adds an RSVP button on the home page; without it the button leads to the directions on Plan a Visit.
+    // `label` is the small line above the name. `mark` picks the drawing: 'door' or, when left out, the Christmas bow.
+    // For a service that ends after midnight, set `endDate` to the next day.
     { name: 'Christmas Day Service', date: '2026-12-25', time: '10 a.m.', start: '10:00', end: '13:00', coffee: '9:30 a.m.', rsvp: '/rsvp', blurb: 'Celebrate the birth of Jesus with us on Christmas morning, then stay for lunch together. Bring the whole family; everyone is welcome.' },
+    { name: 'Crossover Service', label: 'New Year’s Eve', mark: 'door', date: '2026-12-31', time: '11 p.m. to 12:30 a.m.', start: '23:00', endDate: '2027-01-01', end: '00:30', blurb: 'Step into 2027 with us. We will end the year and begin the new one together in worship and prayer. Bring your friends and family; everyone is welcome.' },
   ],
 
   social: {
@@ -109,6 +112,9 @@ export const site = {
   // Lead pastors. Their bio is written out on the About page (src/pages/about.astro).
   pastor: { name: 'Pastors Umesh & Sweta Koli', role: 'Founders & Lead Pastors', photo: '/pastors.jpg' },
 };
+
+// Today's date in Vancouver. The web server runs on UTC, which is already "tomorrow" by late afternoon here.
+export const vancouverToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Vancouver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;
 export const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.name + ', ' + fullAddress)}`;
