@@ -52,7 +52,7 @@
 @media (max-width: 48rem) {
   .flight { height: 800vh; }
   .flight .shade::before { background: linear-gradient(180deg, rgba(246,241,230,.60), rgba(246,241,230,.42) 28%, rgba(246,241,230,0) 46%); }
-  .flight .caps > * { top: clamp(5.5rem, 13svh, 8rem); }
+  .flight .caps > * { top: clamp(6.9rem, 15svh, 8.5rem); }
   .flight .tag b { font-size: .75rem; padding: .42rem .55rem; bottom: 28px; } .flight .tag::before { height: 28px; }
   .flight .actions .btn { flex: 1 1 100%; text-align: center; }
   .flight .credit { left: .9rem; right: .9rem; text-align: center; }
