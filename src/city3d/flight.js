@@ -1,8 +1,9 @@
 // Joins the 3D city to the page: scroll drives the camera, captions and landmark labels follow it.
 import { at } from './journey.js';
 const LABELS = [ // name, east, north, height, from, to
-  ['Grouse Mountain', 1750, 14000, 1240, -1, .055], ['Downtown Vancouver', -1450, 2850, 200, -1, .05], ['Stanley Park', -3300, 4850, 90, .07, .185], ['Lions Gate Bridge', -2690, 6358, 118, .07, .17],
-  ['Canada Place', -790, 3190, 58, .20, .345], ['Harbour Centre', -885, 2747, 178, .30, .40], ['BC Place', -873, 1857, 64, .355, .45], ['Science World', -262, 1498, 50, .40, .505], ['Fraser Street', 690, -900, 62, .53, .645]];
+  ['Grouse Mountain', 1750, 14000, 1240, -1, .047], ['Downtown Vancouver', -1450, 2850, 200, -1, .043], ['Stanley Park', -3300, 4850, 90, .06, .157], ['Lions Gate Bridge', -2690, 6358, 118, .06, .145],
+  ['Canada Place', -790, 3190, 58, .17, .293], ['Harbour Centre', -885, 2747, 178, .255, .34], ['BC Place', -873, 1857, 64, .302, .383], ['Science World', -262, 1498, 50, .34, .43], ['Fraser Street', 690, -900, 62, .45, .548],
+  ['East 49th Avenue', 681, -3845, 95.5, .632, .686], ['East 50th Avenue', 640, -3949, 88.5, .872, .915], ['Come in here', 629.2, -3969, 98, .868, .915]];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 export function mount(root, load, play = false) {
@@ -19,7 +20,7 @@ export function mount(root, load, play = false) {
   let C = null, p = 0, goal = 0, seen = false, raf = 0, last = 0, pr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.6), maxPr = pr, mx = 0, my = 0, tx = 0, ty = 0, slow = 0, n = 0, t0 = performance.now();
   const els = LABELS.map((l) => { const e = document.createElement('span'); e.className = 'tag'; e.innerHTML = '<b></b>'; e.firstChild.textContent = l[0]; tags.append(e); return e; });
   const read = () => { const r = root.getBoundingClientRect(), h = r.height - stage.clientHeight; goal = clamp(-r.top / h); };
-  const words = () => { for (const c of caps) { const a = +c.dataset.from, b = +c.dataset.to, v = (a <= 0 ? 1 : ss(a - .012, a + .022, p)) * (b >= 1 ? 1 : 1 - ss(b - .022, b + .012, p)); c.style.opacity = v; c.style.transform = `translateY(${(1 - v) * (p < (a + b) / 2 ? 22 : -22)}px)`; c.style.visibility = v < .01 ? 'hidden' : 'visible'; } root.dataset.time = p < .5 ? 'day' : 'dusk'; root.style.setProperty('--p', p); };
+  const words = () => { let top = 0; for (const c of caps) { const a = +c.dataset.from, b = +c.dataset.to, v = (a <= 0 ? 1 : ss(a - .012, a + .022, p)) * (b >= 1 ? 1 : 1 - ss(b - .022, b + .012, p)); c.style.opacity = v; top = Math.max(top, v); c.style.transform = `translateY(${(1 - v) * (p < (a + b) / 2 ? 22 : -22)}px)`; c.style.visibility = v < .01 ? 'hidden' : 'visible'; } root.dataset.time = p < .427 ? 'day' : 'dusk'; root.style.setProperty('--p', p); root.style.setProperty('--shade', (.18 + .82 * top).toFixed(3)); };
   function place(w, h) {
     const box = caps.filter((c) => +c.style.opacity > .05).flatMap((c) => [...c.children].map((e) => e.getBoundingClientRect())), sr = stage.getBoundingClientRect(), used = [];
     LABELS.forEach((l, i) => { const e = els[i], v = ss(l[4] - .015, l[4] + .02, p) * (1 - ss(l[5] - .02, l[5] + .01, p)); if (v < .01) { e.style.opacity = 0; return; }

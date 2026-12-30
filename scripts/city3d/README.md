@@ -6,6 +6,9 @@
 - `src/city3d/flight.js`: joins the picture to scrolling, the words and the landmark labels.
 - `src/city3d/landmarks.js`: the landmarks modelled by hand.
 - `src/city3d/city.js`, `glsl.js`: the city, light, water and lens.
+- `src/city3d/street.js`: Fraser Street around the church: lamps, signals, cars, the bus, people and the gold arrows to the back entrance (`WAY` is the route, in metres).
+- `src/city3d/streetglsl.js`, `crowd.js`, `closeup.js`: the road surface and lamp light, the car and people models, the leafy trees and shop windows.
+- Corners, signals, stop signs, lamps, bus stops and hydrants near the church follow OpenStreetMap; a few lamps and benches fill gaps in the map. Shop fronts, cars and people are made up and carry no real names.
 - `src/styles/flight.css`: words, labels and the still version.
 - `public/city/vancouver.dat`: the map data, 2.6 MB, loaded only as someone scrolls near the section.
 - `public/city/*.jpg`: still pictures of the first and last view, shown while it loads, when someone prefers less motion, or when their browser can't draw 3D.

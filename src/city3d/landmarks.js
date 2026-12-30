@@ -158,3 +158,10 @@ function otherBridges(b, list, H) {
   // Burrard Bridge gateway towers
   const mid = [-2795, 1650], r = Math.atan2(410, 780) * -1; for (const s of [-62, 62]) { b.at(mid[0] + s * .885, mid[1] - s * -.0 + s * .465, 0, .485); for (const z of [-13, 13]) b.ink('#ddd0b6', 1, 2).box(0, 0, z, 11, 44, 7); b.ink('#ddd0b6').box(0, 34, 0, 9, 9, 30).ink('#ffe2a0', 4).box(0, 44, -13, 3, 3, 3).box(0, 44, 13, 3, 3, 3); }
 }
+
+// the bridge deck in short straight pieces, for the cars
+export function lionsDeck() {
+  const A = [-3054, 5760], B = [-2239, 7099], L = Math.hypot(B[0] - A[0], B[1] - A[1]), rot = Math.atan2(B[1] - A[1], B[0] - A[0]), t1 = 187, t2 = t1 + 473, M = new THREE.Matrix4().makeRotationY(rot).setPosition(A[0], 0, -A[1]);
+  const deck = (x) => x < 0 ? 58 : x < t1 ? 58 + 6 * x / t1 : x < t2 ? 64 + 5 * Math.sin((x - t1) / 473 * Math.PI) : 64 - 52 * Math.pow((x - t2) / (L - t2), 1.15), out = []; const P = (x) => { const v = V(x, deck(x) + .1, 0).applyMatrix4(M); return [v.x, v.y, v.z]; };
+  for (let x = -60; x < L - 60; x += 80) out.push([P(x), P(Math.min(x + 80, L - 20))]); return out;
+}
