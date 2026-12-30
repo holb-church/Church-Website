@@ -4,6 +4,7 @@ import Photo from '../components/Photo.astro';
 import RingPhoto from '../components/RingPhoto.astro';
 import Film from '../components/Film.astro';
 import Quote from '../components/Quote.astro';
+import CityFlight from '../components/CityFlight.astro';
 import { site } from '../site.config.mjs';
 
 const vision = [
@@ -67,15 +68,7 @@ const vision = [
     </div>
   </section>
 
-  <section class="band photo-band" id="city">
-    <Photo name="lions-gate" alt="The Lions Gate Bridge lit up at dusk, with the North Shore mountains behind it" sizes="(max-width: 52rem) 185vw, 100vw" />
-    <div class="wrap">
-      <span class="label">Our heart for the city</span>
-      <h2>Vancouver is <em>for Jesus.</em></h2>
-      <p class="lede">Our prayer is to see the love of Christ reach homes, transform families, restore generations and bring hope to our city.</p>
-      <p>We want to be a church that carries the presence of God beyond its gatherings and shows the heart of Jesus in everyday life: at work, at school, on the bus and around the dinner table.</p>
-    </div>
-  </section>
+  <CityFlight />
 
   <section class="section" id="pastors">
     <div class="wrap pastors">

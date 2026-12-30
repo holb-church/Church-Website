@@ -1,4 +1,4 @@
-# The 3D Vancouver on the home page
+# The 3D Vancouver on the About page
 
 `src/components/CityFlight.astro` shows a 3D flight over the real city that ends at 6625 Fraser Street.
 
