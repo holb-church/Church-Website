@@ -23,19 +23,33 @@ function parseTitle(raw) {
   };
 }
 
-const res = await fetch(feed);
-if (!res.ok) throw new Error(`YouTube feed returned ${res.status}`);
-const xml = await res.text();
+// YouTube's feed sometimes fails for a moment, so try a few times before giving up.
+async function getFeed(tries = 5) {
+  for (let n = 1; ; n++) {
+    try {
+      const res = await fetch(feed, { signal: AbortSignal.timeout(20000) });
+      if (!res.ok) throw new Error(`YouTube feed returned ${res.status}`);
+      return await res.text();
+    } catch (err) {
+      if (n >= tries) throw err;
+      console.log(`${err.message}. Trying again (${n} of ${tries - 1}).`);
+      await new Promise((done) => setTimeout(done, n * 10000));
+    }
+  }
+}
+const xml = await getFeed();
 const fresh = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => {
   const raw = pick(e, 'title');
-  return { id: pick(e, 'yt:videoId'), ...parseTitle(raw), rawTitle: raw, published: pick(e, 'published').slice(0, 10) };
+  return { id: pick(e, 'yt:videoId'), ...parseTitle(raw), rawTitle: raw, published: pick(e, 'published').slice(0, 10), publishedAt: pick(e, 'published') };
 }).filter((v) => v.id);
 
 let saved = [];
 try { saved = JSON.parse(await readFile(file, 'utf8')); } catch {}
 const byId = new Map(saved.map((v) => [v.id, v]));
 for (const v of fresh) byId.set(v.id, v);
-const all = [...byId.values()].sort((a, b) => b.published.localeCompare(a.published));
+// Sort by the full time, so two videos put up on the same day stay in the right order.
+const when = (v) => v.publishedAt || v.published;
+const all = [...byId.values()].sort((a, b) => when(b).localeCompare(when(a)));
 
 const next = JSON.stringify(all, null, 2) + '\n';
 const prev = saved.length ? JSON.stringify(saved, null, 2) + '\n' : '';
