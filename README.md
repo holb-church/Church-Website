@@ -33,6 +33,10 @@ Do not use AI-made or stock pictures on these pages.
 The pastors' welcome video is `public/video/welcome.mp4`, with its captions in `welcome.vtt` and its cover picture in
 `photos-source/site/pastors-video.jpg`. It shows on the home page and on About (`src/components/Film.astro`).
 
+## The 3D Vancouver
+
+The "Vancouver is for Jesus" part of the home page is a 3D flight over the real city. What each file does, and how to change the route or refresh the map, is in `scripts/city3d/README.md`.
+
 ## Replacing the logo
 
 Put the new square logo (mark on its navy background) at `scripts/logo-source.png` and run `npm run assets`.

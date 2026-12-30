@@ -16,7 +16,8 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.5",
     "@astrojs/vercel": "^12.0.0",
-    "astro": "^7.4.12"
+    "astro": "^7.4.12",
+    "three": "^0.188.0"
   },
   "private": true,
   "type": "module",
