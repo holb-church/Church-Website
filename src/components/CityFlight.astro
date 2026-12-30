@@ -1,11 +1,12 @@
 ---
 // "Vancouver is for Jesus": a 3D flight over the real city that ends at our door on Fraser Street.
 // The city is built from open map data (see scripts/city3d/README.md). Camera path and timing: src/city3d/journey.js.
+// Phones and tablets play a film of the same flight, moved by scrolling: src/city3d/film.js.
 // Visitors who prefer less motion, or whose browser can't draw 3D, get a still picture and the same words.
 import '../styles/flight.css';
 import { site } from '../site.config.mjs';
 ---
-<section class="flight" id="city" data-flight data-city="/city/vancouver.dat" data-mark="/logo-mark.svg" aria-label="Vancouver is for Jesus">
+<section class="flight" id="city" data-flight data-city="/city/vancouver.dat" data-reel="/city/flight" data-mark="/logo-mark.svg" aria-label="Vancouver is for Jesus">
   <div class="stage" data-stage>
     <picture class="poster"><source media="(max-width: 48rem)" srcset="/city/opening-phone.jpg" /><img src="/city/opening.jpg" alt="Vancouver from English Bay, with Stanley Park, downtown and the North Shore mountains" width="1920" height="1080" loading="lazy" /></picture>
     <picture class="poster end"><source media="(max-width: 48rem)" srcset="/city/finale-phone.jpg" /><img src="/city/finale.jpg" alt="Fraser Street lit up at dusk, running from our church to downtown and the mountains" width="1920" height="1080" loading="lazy" /></picture>

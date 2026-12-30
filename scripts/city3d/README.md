@@ -4,6 +4,7 @@
 
 - `src/city3d/journey.js`: the camera path and its timing. `p` is the scroll position, 0 to 1. Start here to change what people see and when.
 - `src/city3d/flight.js`: joins the picture to scrolling, the words and the landmark labels.
+- `src/city3d/film.js`: phones and tablets. The live city needs more memory than a phone gives a web page (the browser then closes the page), so they play a film of the same flight, moved by scrolling. The film is `public/city/flight-tall.film` (upright) and `flight-wide.film` (sideways).
 - `src/city3d/landmarks.js`: the landmarks modelled by hand.
 - `src/city3d/city.js`, `glsl.js`: the city, light, water and lens.
 - `src/city3d/street.js`: Fraser Street around the church: lamps, signals, cars, the bus, people and the gold arrows to the back entrance (`WAY` is the route, in metres).
@@ -14,6 +15,18 @@
 - `public/city/*.jpg`: still pictures of the first and last view, shown while it loads, when someone prefers less motion, or when their browser can't draw 3D.
 
 Positions are metres east and north of 49.26 N, 123.10 W. The church is at (640, -3971).
+
+## Filming the flight again for phones
+
+Do this after any change to the city, the camera path or the place names, or phones will show the old flight:
+
+```
+node scripts/city3d/film.mjs tall /tmp/tall && python3 scripts/city3d/film.py /tmp/tall public/city/flight-tall.film 720x1280
+node scripts/city3d/film.mjs wide /tmp/wide && python3 scripts/city3d/film.py /tmp/wide public/city/flight-wide.film 1152x720
+```
+
+To try it on a computer, open `/about?flight=film#city`. `?flight=3d` asks for the live city on any device.
+If the browser closes the page while the flight is running, the next visit shows the still picture for a day.
 
 ## Rebuilding the map data
 
