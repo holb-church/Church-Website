@@ -9,14 +9,16 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ss = (a, b, x) =
 export function mount(root, load, play = false) {
   const stage = root.querySelector('[data-stage]'), canvas = root.querySelector('canvas'), caps = [...root.querySelectorAll('[data-from]')], bar = root.querySelector('[data-load]'), tags = root.querySelector('[data-tags]');
   const q = new URLSearchParams(location.search), still = matchMedia('(prefers-reduced-motion: reduce)').matches && !play && !q.has('motion');
+  // phones and tablets get the still picture for now: the full city can use more memory than a phone allows, and the page closes itself
+  const side = Math.min(screen.width, screen.height), touch = side < 600 || matchMedia('(pointer: coarse)').matches, small = touch || side < 820, rest = touch && !q.has('flight');
   const test = document.createElement('canvas').getContext('webgl2');
-  if (still || !test || !('DecompressionStream' in window) || navigator.connection?.saveData) {
+  if (still || rest || !test || !('DecompressionStream' in window) || navigator.connection?.saveData) {
     root.classList.add('still');
     // less motion is only a default: offer the flight to anyone who wants it
-    if (still && test && 'DecompressionStream' in window) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-line'; b.textContent = 'Play the 3D flight'; root.querySelector('.last .actions').append(b); b.addEventListener('click', () => { b.remove(); root.classList.remove('still'); mount(root, load, true); root.scrollIntoView(); }); }
+    if (still && !rest && test && 'DecompressionStream' in window) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-line'; b.textContent = 'Play the 3D flight'; root.querySelector('.last .actions').append(b); b.addEventListener('click', () => { b.remove(); root.classList.remove('still'); mount(root, load, true); root.scrollIntoView(); }); }
     return; }
   test.getExtension('WEBGL_lose_context')?.loseContext();
-  const small = Math.min(screen.width, screen.height) < 820 || matchMedia('(pointer: coarse)').matches, tier = small || (navigator.deviceMemory || 8) < 4 ? 'medium' : 'high';
+  const tier = small || (navigator.deviceMemory || 8) < 4 ? 'medium' : 'high';
   let C = null, p = 0, goal = 0, seen = false, raf = 0, last = 0, pr = Math.min(devicePixelRatio || 1, small ? 1.5 : 1.6), maxPr = pr, mx = 0, my = 0, tx = 0, ty = 0, slow = 0, n = 0, t0 = performance.now();
   const els = LABELS.map((l) => { const e = document.createElement('span'); e.className = 'tag'; e.innerHTML = '<b></b>'; e.firstChild.textContent = l[0]; tags.append(e); return e; });
   const read = () => { const r = root.getBoundingClientRect(), h = r.height - stage.clientHeight; goal = clamp(-r.top / h); };
