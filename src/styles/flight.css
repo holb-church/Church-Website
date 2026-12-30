@@ -57,3 +57,11 @@
   .flight .actions .btn { flex: 1 1 100%; text-align: center; }
   .flight .credit { left: .9rem; right: .9rem; text-align: center; }
 }
+/* phones held sideways: little height, so smaller words and only the essentials */
+@media (max-height: 30rem) {
+  .flight:not(.still) .caps > * { top: 6.2rem; }
+  .flight:not(.still) h2 { font-size: 2.5rem; } .flight:not(.still) .caps p:not(.small, .cue) { font-size: 1.7rem; }
+  .flight:not(.still) .label { margin-bottom: .5rem; } .flight:not(.still) .cue { margin-top: .9rem; }
+  .flight:not(.still) .caps .small { font-size: .92rem; margin-top: .6rem; } .flight:not(.still) .last .small { display: none; }
+  .flight:not(.still) .actions { margin-top: 1rem; } .flight:not(.still) .actions .btn { flex: 0 1 auto; }
+}
