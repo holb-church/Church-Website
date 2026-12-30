@@ -527,8 +527,8 @@ picture { display: block; }
 @media (min-width: 56.01rem) { .cards .when { min-height: 2.8em; } }
 @media (max-width: 56rem) { .cards { grid-template-columns: 1fr; max-width: 34rem; } .cards img { aspect-ratio: 5 / 4; } }
 
-/* The whole church across the page, fading into a navy statement */
-.photo-band { padding-top: 0; }
+/* A wide picture across the page, fading into a navy statement */
+.photo-band { padding-top: 0; scroll-margin-top: 5.3rem; }
 .photo-band > picture { position: relative; }
 .photo-band > picture img { width: 100%; height: clamp(20rem, 39.6vw, 46rem); object-fit: cover; object-position: 44% 30%; }
 .photo-band > picture::after { content: ""; position: absolute; inset: auto 0 -1px; height: 46%; background: linear-gradient(180deg, rgba(1,26,64,0), var(--navy)); }
