@@ -13,7 +13,7 @@ export function mount(root, load, play = false) {
   if (still || !test || !('DecompressionStream' in window) || navigator.connection?.saveData) {
     root.classList.add('still');
     // less motion is only a default: offer the flight to anyone who wants it
-    if (still && test && 'DecompressionStream' in window) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-line'; b.textContent = 'Play the 3D flight'; root.querySelector('.actions').append(b); b.addEventListener('click', () => { b.remove(); root.classList.remove('still'); mount(root, load, true); root.scrollIntoView(); }); }
+    if (still && test && 'DecompressionStream' in window) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-line'; b.textContent = 'Play the 3D flight'; root.querySelector('.last .actions').append(b); b.addEventListener('click', () => { b.remove(); root.classList.remove('still'); mount(root, load, true); root.scrollIntoView(); }); }
     return; }
   test.getExtension('WEBGL_lose_context')?.loseContext();
   const small = Math.min(screen.width, screen.height) < 820 || matchMedia('(pointer: coarse)').matches, tier = small || (navigator.deviceMemory || 8) < 4 ? 'medium' : 'high';

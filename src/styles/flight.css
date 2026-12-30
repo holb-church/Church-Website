@@ -43,7 +43,7 @@
 /* Still version: less motion, no 3D, or data saver */
 .flight.still { height: auto; color: var(--white); }
 .flight.still .stage { position: relative; height: auto; min-height: 100svh; background: var(--navy); }
-.flight.still canvas, .flight.still .loading, .flight.still .cue, .flight.still .tags { display: none; }
+.flight.still canvas, .flight.still .loading, .flight.still .cue, .flight.still .first .actions, .flight.still .tags { display: none; }
 .flight.still .end { display: block; } .flight.still .shade::before { opacity: 0; } .flight.still .shade::after { opacity: 1; background: linear-gradient(180deg, rgba(1,26,64,.84), rgba(1,26,64,.55) 60%, rgba(1,26,64,.25)); }
 .flight.still .caps { position: relative; padding-block: clamp(6rem, 14vh, 9rem); display: flex; flex-direction: column; gap: 1rem; }
 .flight.still .caps > * { position: static; opacity: 1 !important; transform: none !important; visibility: visible !important; }
