@@ -1,0 +1,59 @@
+/* 3D flight over Vancouver (CityFlight.astro) */
+.flight { position: relative; height: 900vh; background: var(--navy); color: var(--navy); }
+.flight .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; contain: strict; background: #8ea6b8; }
+.flight canvas, .flight .poster, .flight .poster img, .flight .shade { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; }
+.flight canvas { opacity: 0; transition: opacity 1.1s ease; }
+.flight.ready canvas { opacity: 1; }
+.flight .end { display: none; }
+/* Light behind the words by day, deep navy behind them by night, so they read clearly at every step */
+.flight .shade::before, .flight .shade::after { content: ""; position: absolute; inset: 0; transition: opacity .6s; }
+.flight .shade::before { background: radial-gradient(48% 52% at 14% 27%, rgba(246,241,230,.60), rgba(246,241,230,.44) 45%, rgba(246,241,230,0) 100%); }
+.flight .shade::after { background: linear-gradient(180deg, rgba(1,26,64,.72), rgba(1,26,64,.36) 34%, rgba(1,26,64,0) 60%); opacity: 0; }
+.flight:not(.still) .shade { opacity: var(--shade, 1); }
+.flight[data-time="dusk"] .shade::before { opacity: 0; }
+.flight[data-time="dusk"] .shade::after { opacity: 1; }
+.flight .caps { position: absolute; inset: 0; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); box-sizing: content-box; }
+.flight .caps > * { position: absolute; top: clamp(6.5rem, 15vh, 10rem); inset-inline: var(--gutter); margin: 0; will-change: opacity, transform; }
+.flight .label { display: block; margin-bottom: 1.1rem; color: var(--navy); }
+.flight h2, .flight .caps p:not(.small, .cue) { font-family: var(--display); font-weight: 400; line-height: 1.06; letter-spacing: -.01em; margin: 0; color: inherit; text-wrap: balance; }
+.flight h2 { font-size: clamp(2.9rem, 7.2vw, 6.2rem); max-width: 12ch; }
+.flight .caps p:not(.small, .cue) { font-size: clamp(2.1rem, 4.6vw, 4rem); }
+.flight .caps p span { display: block; max-width: 17ch; }
+.flight .last p span { max-width: 22ch; }
+.flight em { font-style: italic; color: #6f5209; }
+.flight[data-time="dusk"] { color: var(--white); }
+.flight[data-time="dusk"] em { color: #f0cd80; }
+.flight .cue { font: 600 .95rem/1.4 var(--text); margin: 1.6rem 0 0; color: var(--navy); display: flex; align-items: center; gap: .7rem; }
+.flight .cue::before { content: ""; width: 1px; height: 2.4rem; background: currentColor; transform-origin: top; animation: cue 2.2s cubic-bezier(.6,0,.2,1) infinite; }
+@keyframes cue { 0% { transform: scaleY(0); } 55%, 80% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.flight .caps .small { font: 500 clamp(1rem, 1.3vw, 1.15rem)/1.6 var(--text); margin: 1.2rem 0 0; max-width: 34rem; color: var(--white); }
+.flight .actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 1.8rem; }
+.flight .btn-line { color: var(--white); border-color: rgba(255,253,249,.75); background: rgba(1,26,64,.45); }
+.flight .btn-line:hover, .flight .btn-line:focus-visible { background: var(--white); border-color: var(--white); color: var(--navy); }
+.flight :focus-visible { outline-color: var(--gold); }
+/* landmark names, standing on a thin line above each place */
+.flight .tag { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
+.flight .tag b { position: absolute; bottom: 40px; left: 0; transform: translateX(-50%); white-space: nowrap; font: 600 .82rem/1 var(--text); padding: .5rem .7rem; border-radius: 2px; background: var(--white); color: var(--navy); box-shadow: 0 6px 22px rgba(1,26,64,.22); }
+.flight .tag::before { content: ""; position: absolute; bottom: 0; left: -.5px; width: 1px; height: 40px; background: var(--white); }
+.flight .tag::after { content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px var(--white); }
+.flight .loading { position: absolute; inset: auto 0 0; height: 3px; background: rgba(255,253,249,.35); transition: opacity .6s 1s; }
+.flight .loading i { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.flight.ready .loading { opacity: 0; }
+.flight .credit { position: absolute; right: .9rem; bottom: .7rem; font: 500 .68rem/1.3 var(--text); color: var(--white); text-shadow: 0 0 6px rgba(1,26,64,.9), 0 0 2px rgba(1,26,64,.9); }
+/* Still version: less motion, no 3D, or data saver */
+.flight.still { height: auto; color: var(--white); }
+.flight.still .stage { position: relative; height: auto; min-height: 100svh; background: var(--navy); }
+.flight.still canvas, .flight.still .loading, .flight.still .cue, .flight.still .first .actions, .flight.still .tags { display: none; }
+.flight.still .end { display: block; } .flight.still .shade::before { opacity: 0; } .flight.still .shade::after { opacity: 1; background: linear-gradient(180deg, rgba(1,26,64,.84), rgba(1,26,64,.55) 60%, rgba(1,26,64,.25)); }
+.flight.still .caps { position: relative; padding-block: clamp(6rem, 14vh, 9rem); display: flex; flex-direction: column; gap: 1rem; }
+.flight.still .caps > * { position: static; opacity: 1 !important; transform: none !important; visibility: visible !important; }
+.flight.still .label { color: var(--gold); } .flight.still em { color: #f0cd80; }
+.flight.still .caps p:not(.small, .cue) { font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.25; } .flight.still .caps p span { max-width: 34ch; }
+@media (max-width: 48rem) {
+  .flight { height: 800vh; }
+  .flight .shade::before { background: linear-gradient(180deg, rgba(246,241,230,.60), rgba(246,241,230,.42) 28%, rgba(246,241,230,0) 46%); }
+  .flight .caps > * { top: clamp(5.5rem, 13svh, 8rem); }
+  .flight .tag b { font-size: .75rem; padding: .42rem .55rem; bottom: 28px; } .flight .tag::before { height: 28px; }
+  .flight .actions .btn { flex: 1 1 100%; text-align: center; }
+  .flight .credit { left: .9rem; right: .9rem; text-align: center; }
+}
