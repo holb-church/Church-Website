@@ -1,11 +1,30 @@
 [
   {
+    "id": "kiqhKj8stIU",
+    "title": "Language of Righteousness Part 3",
+    "scripture": "Hebrews 1",
+    "series": "Language of Righteousness",
+    "rawTitle": "Language of Righteousness Part 3 (Hebrews 1) | Language of Righteousness | House of Living Bread",
+    "published": "2026-12-30",
+    "publishedAt": "2026-12-30T04:08:31+00:00"
+  },
+  {
+    "id": "PvJLKjygsfE",
+    "title": "Fear of Not Being Good Enough",
+    "scripture": "Galatians 3:27",
+    "series": "Fear Not. I Am in Christ",
+    "rawTitle": "Fear of Not Being Good Enough (Galatians 3:27) | Fear Not. I Am in Christ | House of Living Bread",
+    "published": "2026-12-30",
+    "publishedAt": "2026-12-30T03:15:04+00:00"
+  },
+  {
     "id": "OxN6o6tAvdQ",
     "title": "Fear Not. I Am in Christ",
     "scripture": "2 Timothy 1:7",
     "series": "",
     "rawTitle": "Fear Not. I Am in Christ (2 Timothy 1:7) | House of Living Bread",
-    "published": "2026-12-16"
+    "published": "2026-12-16",
+    "publishedAt": "2026-12-16T19:44:25+00:00"
   },
   {
     "id": "zzzhgc9qfcE",
@@ -13,7 +32,8 @@
     "scripture": "Joshua 1",
     "series": "Pastor Umesh Koli",
     "rawTitle": "Meditation and Manifestation (Joshua 1) | House of Living Bread | Pastor Umesh Koli",
-    "published": "2026-12-09"
+    "published": "2026-12-09",
+    "publishedAt": "2026-12-09T18:25:41+00:00"
   },
   {
     "id": "qUT0HGZwJO8",
@@ -21,7 +41,8 @@
     "scripture": "Hebrews 12",
     "series": "Language of Righteousness",
     "rawTitle": "Language of Righteousness Part 2 (Hebrews 12) | Language of Righteousness | House of Living Bread",
-    "published": "2026-12-07"
+    "published": "2026-12-07",
+    "publishedAt": "2026-12-07T02:46:21+00:00"
   },
   {
     "id": "9zReB4wwzXg",
@@ -29,7 +50,8 @@
     "scripture": "Romans 10",
     "series": "Language of Righteousness",
     "rawTitle": "Language of Righteousness Part 1 (Romans 10) | Language of Righteousness | House of Living Bread",
-    "published": "2026-12-01"
+    "published": "2026-12-01",
+    "publishedAt": "2026-12-01T18:31:16+00:00"
   },
   {
     "id": "GeAow28G2wA",
@@ -37,7 +59,8 @@
     "scripture": "Leviticus 16",
     "series": "Grace for Grace Series",
     "rawTitle": "The Sin Offering (Leviticus 16) | Grace for Grace Series | House of Living Bread",
-    "published": "2026-11-25"
+    "published": "2026-11-25",
+    "publishedAt": "2026-11-25T00:56:50+00:00"
   },
   {
     "id": "V2uLrUbqXYY",
@@ -45,7 +68,8 @@
     "scripture": "Leviticus 16",
     "series": "Grace for Grace Series",
     "rawTitle": "The Scapegoat (Leviticus 16) | Grace for Grace Series | House of Living Bread",
-    "published": "2026-11-22"
+    "published": "2026-11-22",
+    "publishedAt": "2026-11-22T23:49:28+00:00"
   },
   {
     "id": "xPrl6VNTv8s",
@@ -53,6 +77,7 @@
     "scripture": "Romans 8:1",
     "series": "Grace for Grace Series",
     "rawTitle": "Life of No Condemnation (Romans 8:1) | Grace for Grace Series | House of Living Bread",
-    "published": "2026-11-12"
+    "published": "2026-11-12",
+    "publishedAt": "2026-11-12T23:43:39+00:00"
   }
 ]
