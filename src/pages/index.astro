@@ -13,6 +13,10 @@ const special = site.specialServices.filter((e) => e.date >= today);
 // Special services the hero box may show instead of Sunday, until the moment they end (public/site.js picks the soonest).
 const nextSpecials = site.specialServices.filter((e) => (e.endDate ?? e.date) >= today)
   .map((e) => ({ name: e.name, date: e.date, time: e.time, start: `${e.date}T${e.start}`, end: `${e.endDate ?? e.date}T${e.end}` }));
+// Sundays with no service, and whether the coming Sunday is one of them.
+const closed = site.closedSundays;
+const daysTo = (d) => (Date.parse(d) - Date.parse(today)) / 864e5;
+const closedThisWeek = closed.some((c) => daysTo(c.date) >= 0 && daysTo(c.date) < 7);
 const longDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
 const g = site.gatherings;
 ---
@@ -23,13 +27,13 @@ const g = site.gatherings;
       <div class="hero-copy">
         <h1 class="hero-name">{site.fullName} <span>{site.area}, BC</span></h1>
         <p class="hero-title">A place to <em>encounter Jesus.</em></p>
-        <p class="lede">A family to belong to, and a life to grow in. There is a seat at the table for you this Sunday.</p>
+        <p class="lede">A family to belong to, and a life to grow in. There is a seat at the table for you{closedThisWeek ? '' : ' this Sunday'}.</p>
         <div class="actions">
           <a class="btn btn-gold" href="/visit">Plan your visit</a>
           <a class="btn btn-line" href="/teachings">Watch a teaching</a>
         </div>
       </div>
-      <div class="next" data-next data-day={dayIndex} data-end={Math.ceil(parseInt(s.end) + 0.5)} data-start={s.start} data-time="10 a.m." data-specials={JSON.stringify(nextSpecials)}>
+      <div class="next" data-next data-day={dayIndex} data-end={Math.ceil(parseInt(s.end) + 0.5)} data-start={s.start} data-time="10 a.m." data-specials={JSON.stringify(nextSpecials)} data-closed={JSON.stringify(closed)}>
         <span class="label" data-next-label>Next Sunday</span>
         <strong data-next-title>Every Sunday, 10 a.m.</strong>
         <span class="next-when" data-next-when hidden></span>

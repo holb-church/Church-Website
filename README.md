@@ -16,6 +16,7 @@ Edit the value, save, and the whole site updates.
 | Change Sunday times or the coffee and fellowship lines | `services` and `sundayFlow` |
 | Change Last Friday Prayer or house group details | `gatherings` |
 | Add a Christmas, New Year or other special service (shows on the home page until the day after) | `specialServices` |
+| Cancel a Sunday, or move Family Sunday to another date (the home page says so, then goes back to normal) | `closedSundays` |
 | Show a church phone number | `phone` |
 | Add Facebook, Threads or X icons | `social` |
 | Set the real web address | `url` |

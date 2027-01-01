@@ -82,6 +82,12 @@ export const site = {
     { name: 'Crossover Service', label: 'New Year’s Eve', mark: 'door', date: '2026-12-31', time: '11 p.m. to 12:30 a.m.', start: '23:00', endDate: '2027-01-01', end: '00:30', blurb: 'Step into 2027 with us. We will end the year and begin the new one together in worship and prayer. Bring your friends and family; everyone is welcome.' },
   ],
 
+  // Sundays with no service. The home page shows the next Sunday instead and says there is no service, then goes
+  // back to normal by itself. Add `familySunday` when Family Sunday moves to another date.
+  closedSundays: [
+    { date: '2027-01-03', familySunday: '2027-01-10' },
+  ],
+
   social: {
     youtube: 'https://www.youtube.com/@HouseofLivingBread',
     instagram: 'https://www.instagram.com/_houseoflivingbread_/',
