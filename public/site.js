@@ -29,6 +29,13 @@
     var days = (target - dow + 7) % 7;
     if (days === 0 && Number(parts.hour) >= endHour) days = 7;
     var today = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+    // Skip Sundays with no service, remembering the one we skipped so the box can say so.
+    var closed = JSON.parse(el.dataset.closed || '[]'), off = null, offDays = 0;
+    var isoIn = function (n) { return new Date(today + n * 864e5).toISOString().slice(0, 10); };
+    while (closed.some(function (c) { return c.date === isoIn(days); })) {
+      if (!off) { off = new Date(today + days * 864e5); offDays = days; }
+      days += 7;
+    }
     var d = new Date(today + days * 864e5);
     var longDate = function (x) { return x.toLocaleDateString('en-CA', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' }); };
     var awayText = function (n) { return n === 0 ? 'See you today.' : n === 1 ? 'See you tomorrow.' : 'See you in ' + n + ' days.'; };
@@ -50,9 +57,15 @@
       el.querySelector('[data-away]').textContent = now >= special.start ? 'Happening now.' : awayText(Math.round((day - today) / 864e5));
       return;
     }
-    // The first Sunday of each month is Family Sunday.
+    // The first Sunday of each month is Family Sunday, unless it was moved to another date.
     var label = el.querySelector('[data-next-label]');
-    if (label && d.getUTCDate() <= 7) label.textContent = 'Next Sunday · Family Sunday';
+    var family = d.getUTCDate() <= 7 || closed.some(function (c) { return c.familySunday === isoIn(days); });
+    if (label) label.textContent = (off ? 'Next service' : 'Next Sunday') + (family ? ' · Family Sunday' : '');
+    if (off) {
+      var note = el.querySelector('[data-next-when]');
+      note.textContent = 'No service ' + (offDays === 0 ? 'today' : 'this Sunday') + ', ' + longDate(off).replace(/^\S+ /, '').replace(/ (\d+)$/, '\u00a0$1') + '.';
+      note.hidden = false;
+    }
     el.querySelector('strong').textContent = longDate(d) + ', ' + el.dataset.time;
     el.querySelector('[data-away]').textContent = awayText(days);
   } catch (e) {}
