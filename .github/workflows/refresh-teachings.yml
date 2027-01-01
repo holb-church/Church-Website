@@ -5,13 +5,19 @@ on:
   schedule:
     - cron: '23 */6 * * *'
   workflow_dispatch:
+# One check at a time, so two never try to save together.
+concurrency:
+  group: refresh-teachings
 permissions:
   contents: write
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
+      # Always start from the newest copy of the site, even if this check waited in a queue.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -23,5 +29,6 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add src/data/teachings.json
             git commit -m "Add new teachings from YouTube"
+            git pull --rebase origin main
             git push
           fi
