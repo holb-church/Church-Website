@@ -1,9 +1,9 @@
-# Checks YouTube every hour (GitHub starts some checks late or skips them). When there is a new upload, it saves it to
+# Checks YouTube every 6 hours. When there is a new upload, it saves it to
 # src/data/teachings.json and pushes, which makes Vercel publish the site again.
 name: Refresh teachings
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '23 */6 * * *'
   workflow_dispatch:
 # One check at a time, so two never try to save together.
 concurrency:
